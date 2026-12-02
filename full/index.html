@@ -2185,14 +2185,13 @@ document.addEventListener('DOMContentLoaded', function(){
     <div class="suple-expand-body">
       <table class="suple-table">
         <tr><th>Escenario clínico</th><th>Recomendación</th></tr>
-        <tr><td>Requerimiento general</td><td><strong>1000 mg/día</strong> con la dieta, igual que fuera del embarazo (IOM 2011)</td></tr>
-        <tr><td>Adolescente (&lt;19 años)</td><td><strong>1300 mg/día</strong> (IOM 2011)</td></tr>
-        <tr><td>Vegetariana/vegana o baja ingesta láctea</td><td><strong>500–1000 mg/día</strong> de suplemento para completar el requerimiento</td></tr>
-        <tr class="suple-alto"><td>Riesgo de PE con baja ingesta</td><td><strong>1,5–2 g/día</strong> (OMS), a criterio del médico · AAS según indicación</td></tr>
-        <tr class="suple-moder"><td>País con ingesta poblacional &lt;600 mg/día</td><td>Suplementación universal (OMS)</td></tr>
+        <tr class="suple-alto"><td>Conducta CaVeSal® (todas las embarazadas)</td><td><strong>Suplemento de 1000 mg/día de calcio elemental</strong> (1 comprimido de 500 mg cada 12 h), además de la dieta · base: MSPBS Paraguay 2022 · ISH 2026</td></tr>
+        <tr><td>Requerimiento diario recomendado</td><td><strong>1000 mg/día</strong> (1300 en menores de 19 años) · IOM 2011 · MSPBS 2022</td></tr>
+        <tr><td>Vegetariana/vegana o baja ingesta láctea</td><td>Misma dosis; preferir calcio citrato (mejor absorción) y verificar el aporte dietético total</td></tr>
+        <tr class="suple-moder"><td>Otras referencias</td><td>OMS: <strong>1,5–2 g/día</strong> de suplemento en poblaciones con baja ingesta · ISH 2026: ≈1 g/día si la ingesta es &lt;600 mg/día</td></tr>
       </table>
       <div class="suple-highlight">⚠️ <strong>Precaución con combinación Calcio + Vitamina D:</strong> Vit D sin déficit + calcio suplementado = riesgo hipercalcemia. Vit D alta (&gt;100 ng/mL) + calcio = contraindicado. Combinar solo si déficit de ambos + alto riesgo PE, monitorizando calcemia.</div>
-      <div class="bio-ref">📚 Dos posturas. OMS: 1,5–2 g/día en poblaciones con baja ingesta para prevenir la PE. Cochrane 2025 (Cluver, 10 ensayos, 37 504 mujeres): con los ensayos grandes no hubo diferencia en PE (RR 0,92). Decisión a criterio del médico; separar del hierro.</div>
+      <div class="bio-ref">📚 Sugerencia CaVeSal®: suplemento de 1000 mg/día de calcio elemental (500 mg cada 12 h), además de la dieta, en línea con el MSPBS Paraguay 2022 (1000 mg/día recomendados en embarazo y lactancia) y la ISH 2026 (≈1 g/día si la ingesta es &lt;600 mg/día). La OMS recomienda 1,5–2 g/día de suplemento en poblaciones con baja ingesta para prevenir la PE. Dwarkanath NEJM 2024: 500 mg/día no fue inferior a 1500 mg/día. Cochrane 2025 (Cluver, 10 ensayos, 37 504 mujeres): con los ensayos grandes no hubo diferencia en PE (RR 0,92). Los mg son de calcio elemental (no de la sal); separar del hierro (≥2 h). Tabla de calcio en lácteos, otras etapas de la vida y todas las referencias: guía de la Historia Clínica, «Calcio por etapa de vida».</div>
     </div>
   </div>
 
@@ -6262,7 +6261,7 @@ function calcular(){
   if(_vdS!==null) suple.push({pill:'Vitamina D',text:_vdS<20?`Vitamina D ${_vdS} ng/mL — déficit: suplementar según la tarjeta de Laboratorio.`:_vdS<30?`Vitamina D ${_vdS} ng/mL — insuficiencia (zona gris): 1000–2000 UI/día a criterio del médico.`:`Vitamina D ${_vdS} ng/mL — suficiente: no requiere suplemento adicional.`});
   else if(chk('p_dm')||chk('p_epi')||(imcP&&imcP>=30)) suple.push({pill:'Vitamina D',text:'1000–2000 UI/día a criterio del médico (FLASOG 2026) — DM, epilepsia, obesidad o baja exposición solar.'});
 
-  if(_hayDatos) suple.push({pill:'Calcio',text:(tienePE?'Hay riesgo de PE. ':'')+'OMS: 1,5–2 g/día de calcio elemental en 3 tomas en poblaciones con baja ingesta (500 mg/día no fue inferior a 1500 mg/día, Dwarkanath NEJM 2024). Cochrane 2025 (10 ensayos, 37 504 mujeres): sin diferencia en PE con los ensayos grandes. A criterio del médico; asegurar al menos la ingesta recomendada (1000 mg/día; 1300 en menores de 19 años). Separar del hierro.'});
+  if(_hayDatos) suple.push({pill:'Calcio',text:(tienePE?'Hay riesgo de PE. ':'')+'Sugerencia CaVeSal®: suplemento de 1000 mg/día de calcio elemental (500 mg cada 12 h), además de la dieta, en línea con el MSPBS Paraguay 2022 y la ISH 2026. OMS: 1,5–2 g/día de suplemento en poblaciones con baja ingesta; Dwarkanath NEJM 2024: 500 mg/día no fue inferior a 1500 mg/día; Cochrane 2025: sin diferencia en PE con los ensayos grandes. Separar del hierro (≥2 h).'});
 
   // DERIVACIÓN
   const derivar=findings.filter(f=>f.nivel==='alto').length>=2||
@@ -9646,11 +9645,11 @@ function getSupleRecomendaciones(findings, hb, vitd, egSem){
 
   // ── CALCIO ──
   let caDosis, caNota, caAlerta;
-  if(tienePE){ caDosis = '1,5–2 g/día a criterio del médico'; caNota = 'Riesgo de PE · OMS: 1,5–2 g/día en poblaciones con baja ingesta. Cochrane 2025: sin diferencia en PE con los ensayos grandes (RR 0,92). Separar del hierro'; caAlerta = 'moder'; }
-  else if(tieneVegana){ caDosis = '500–1000 mg/día'; caNota = 'Dieta vegetariana/vegana: baja ingesta láctea. Preferir calcio citrato (mejor absorción). Verificar aporte dietético total.'; caAlerta = 'moder'; }
-  else { caDosis = 'Asegurar 1000 mg/día con la dieta'; caNota = 'Requerimiento igual que fuera del embarazo (1300 mg/día en menores de 19 años, IOM 2011). Suplementar si la ingesta es baja'; caAlerta = 'bajo'; }
+  caDosis = 'Suplemento: 1000 mg/día de calcio elemental (500 mg cada 12 h)';
+  caNota = (tienePE ? 'Riesgo de PE · ' : '') + 'Comprimidos de 500 mg de calcio elemental (no de la sal): 1 cada 12 h, por mejor tolerancia y absorción; se suma a la dieta habitual (ingesta estimada 250–1000 mg/día): el total ronda 1250–2000 mg/día, por debajo del límite superior (2500 mg/día). ' + (tieneVegana ? 'Dieta vegetariana/vegana: preferir calcio citrato y verificar el aporte dietético total. ' : '') + 'Separar del hierro (≥2 h)';
+  caAlerta = (tienePE || tieneVegana) ? 'moder' : 'bajo';
   recs.push({icon:'🦴', supl:'Calcio', dosis:caDosis, nota:caNota, alerta:caAlerta,
-    pie:'Dos posturas: la OMS recomienda 1,5–2 g/día en poblaciones con baja ingesta; la revisión Cochrane 2025 (Cluver, 10 ensayos, 37 504 mujeres) no encontró efecto sobre la PE. Decisión a criterio del médico'});
+    pie:'Sugerencia CaVeSal® · MSPBS Paraguay 2022 (1000 mg/día) · ISH 2026 (≈1 g/día si la ingesta es <600 mg/día). La OMS recomienda 1,5–2 g/día de suplemento en poblaciones con baja ingesta; Cochrane 2025 (Cluver): sin efecto en PE con los ensayos grandes. Detalle: guía de la Historia Clínica, «Calcio por etapa de vida»'});
 
   // ── VITAMINA D ──
   let vitdDosis, vitdNota, vitdAlerta;
