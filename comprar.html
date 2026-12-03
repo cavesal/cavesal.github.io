@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Comprar sin tarjeta · CaVeSal®</title>
-<meta name="description" content="Comprá CaVeSal® por transferencia bancaria, sin necesidad de tarjeta de crédito.">
+<meta name="description" content="Comprá CaVeSal® por transferencia bancaria en guaraníes (solo Paraguay). Desde otros países, pagá con tarjeta por Gumroad.">
 <style>
   :root{
     --navy:#0D1B2D;--teal:#0EA5B7;--teal-lt:#e6f7f9;--slate:#4a6274;--mist:#f2f7f9;--border:#d0e8ed;--green:#1a7a4a;--green-lt:#eafaf1;--red:#c0392b;--red-lt:#fdecea;
@@ -43,6 +43,9 @@
   .file-input-wrap input{margin-top:8px}
   .spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:6px}
   @keyframes spin{to{transform:rotate(360deg)}}
+  .fuera-py{background:#fff8e6;border:1.5px solid #f0c36d;border-radius:12px;padding:14px;margin-top:14px;font-size:.84rem;color:#6b4e00;line-height:1.55}
+  .fuera-py b{color:#4a3500}
+  .btn-gumroad{background:#ff90e8;color:#0D1B2D;border:2px solid #0D1B2D;margin-top:12px}
   a.back-link{display:block;text-align:center;font-size:.8rem;color:var(--teal);text-decoration:none;margin-top:10px}
 </style>
 </head>
@@ -50,7 +53,7 @@
 
 <header>
   <h1>CaVeSal® · Comprar sin tarjeta</h1>
-  <p>Pagá por transferencia bancaria — sin tarjeta de crédito/débito</p>
+  <p>Transferencia bancaria en guaraníes (Itaú) — disponible solo para compradores de Paraguay</p>
 </header>
 
 <main>
@@ -58,7 +61,7 @@
   <!-- PASO 1: datos del pedido -->
   <div class="card step active" id="step1">
     <div class="step-title">1. Datos del pedido</div>
-    <div class="step-sub">Completá tus datos y elegí qué querés comprar. El total se calcula con la cotización del dólar del día.</div>
+    <div class="step-sub">Completá tus datos y elegí qué querés comprar. El total se calcula con la cotización del dólar del día. La transferencia es en guaraníes (Itaú) y solo para compradores de Paraguay; desde otros países, pagá con tarjeta por Gumroad.</div>
 
     <!-- NUEVO (2026-11-18) — renovación del plan anual con la misma clave -->
     <div id="renov_box" style="display:none;background:#ecfdf5;border:1.5px solid #10b981;color:#065f46;border-radius:10px;padding:10px 12px;font-size:.84rem;margin-bottom:12px"></div>
@@ -109,6 +112,14 @@
       <option value="Paraguay">Paraguay</option>
       <option value="Otro">Otro país</option>
     </select>
+
+    <!-- NUEVO (2026-12-02) — la transferencia (Itaú, Gs.) es solo para Paraguay; el resto paga por Gumroad -->
+    <div class="fuera-py" id="fuera_py" style="display:none">
+      <b>La transferencia es solo para compradores de Paraguay.</b><br>
+      Desde otros países podés pagar con tarjeta por Gumroad y recibís tu clave por email.
+      <span id="fuera_py_hint"></span>
+      <a class="btn btn-gumroad" id="btn_gumroad_fuera" href="https://cavesal.gumroad.com/l/cavesal" target="_blank" rel="noopener">Pagar con tarjeta en Gumroad →</a>
+    </div>
 
     <label for="f_documento">CI o RUC (opcional, para factura)</label>
     <input type="text" id="f_documento" placeholder="Ej: 1.234.567 ó 80012345-6">
@@ -162,10 +173,6 @@
       <div class="cuenta-title">Cuenta en guaraníes (Itaú)</div>
       <div id="cuenta_itau">—</div>
     </div>
-    <div class="cuenta">
-      <div class="cuenta-title">Cuenta en USD (Lead Bank / Meru)</div>
-      <div id="cuenta_leadbank">—</div>
-    </div>
 
     <div class="file-input-wrap">
       <div style="font-size:.86rem;font-weight:700;color:var(--navy)">📎 Subí tu comprobante de transferencia</div>
@@ -191,7 +198,7 @@
   </div>
 
   <div style="text-align:center;font-size:.76rem;color:var(--slate);margin-top:14px">
-    ¿Preferís pagar con tarjeta? <a href="https://cavesal.gumroad.com/l/cavesal" style="color:var(--teal)">Comprá por Gumroad →</a>
+    ¿Preferís pagar con tarjeta? <a id="link_gumroad_pie" href="https://cavesal.gumroad.com/l/cavesal" target="_blank" rel="noopener" style="color:var(--teal)">Comprá por Gumroad →</a>
   </div>
 
 </main>
@@ -272,6 +279,39 @@ function actualizarPlan(){
   actualizarPlan();
 })();
 
+// NUEVO (2026-12-02) — Transferencia solo para Paraguay (Itaú, guaraníes). Fuera de
+// Paraguay no se crea pedido: se ofrece pago con tarjeta por Gumroad. Las apps
+// (Calculadora, HC, Emergencias, GYN y sus combos) se venden en un único producto de
+// Gumroad con "versiones"; CaVeSal IA (planes y recarga) tiene su propio producto.
+const GUMROAD_APPS = 'https://cavesal.gumroad.com/l/cavesal';
+const GUMROAD_IA = 'https://cavesal.gumroad.com/l/tcnehw';
+function enlaceGumroad(producto){
+  return String(producto || '').indexOf('ia_') === 0 ? GUMROAD_IA : GUMROAD_APPS;
+}
+function nombreProductoElegido(){
+  const sel = document.getElementById('f_producto');
+  const opt = sel.options[sel.selectedIndex];
+  return opt ? opt.textContent.replace(/\s*—\s*USD.*$/, '').trim() : '';
+}
+function actualizarFueraDeParaguay(){
+  const pais = document.getElementById('f_pais').value;
+  const fuera = pais !== 'Paraguay';
+  const producto = document.getElementById('f_producto').value;
+  const url = enlaceGumroad(producto);
+  document.getElementById('link_gumroad_pie').href = url;
+  document.getElementById('btn_gumroad_fuera').href = url;
+  const nombre = CLAVE_RENOVAR ? '' : nombreProductoElegido();
+  document.getElementById('fuera_py_hint').textContent = nombre
+    ? ' En Gumroad elegí la versión «' + nombre + '».' : '';
+  document.getElementById('fuera_py').style.display = fuera ? 'block' : 'none';
+  document.getElementById('btn_crear_pedido').style.display = fuera ? 'none' : 'block';
+}
+(function(){
+  document.getElementById('f_pais').addEventListener('change', actualizarFueraDeParaguay);
+  document.getElementById('f_producto').addEventListener('change', actualizarFueraDeParaguay);
+  actualizarFueraDeParaguay();
+})();
+
 async function crearPedido(){
   const producto = document.getElementById('f_producto').value;
   const nombre = document.getElementById('f_nombre').value.trim();
@@ -281,6 +321,12 @@ async function crearPedido(){
   const documento = document.getElementById('f_documento').value.trim();
   const errBox = document.getElementById('step1_error');
   errBox.innerHTML = '';
+
+  if(pais !== 'Paraguay'){
+    actualizarFueraDeParaguay();
+    errBox.innerHTML = '<div class="error-box">La transferencia es solo para compradores de Paraguay. Podés pagar con tarjeta por Gumroad.</div>';
+    return;
+  }
 
   if(!nombre || !email){
     errBox.innerHTML = '<div class="error-box">Completá tu nombre y tu email para continuar.</div>';
@@ -319,7 +365,6 @@ async function crearPedido(){
     }
     document.getElementById('pl_total').textContent = formatGs(data.totalGs);
     document.getElementById('cuenta_itau').textContent = (data.cuentas && data.cuentas.itau) || '—';
-    document.getElementById('cuenta_leadbank').textContent = (data.cuentas && data.cuentas.leadbank) || '—';
 
     mostrarPaso(2);
   }catch(e){
