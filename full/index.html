@@ -3352,7 +3352,34 @@ document.addEventListener('DOMContentLoaded', function(){
         <select id="mf_keyhole"><option value="">—</option><option value="ausente">Ausente (normal)</option><option value="presente">Presente ⚠️</option></select>
       </div>
     </div>
-    <div class="bio-ref">📚 Corteville JE et al., Am J Obstet Gynecol 1991/Obstet Gynecol 1992 (pelviectasia). FMF/Nicolaides (megacystis/LUTO). Líquido amniótico y cervicometría: ver sus propios módulos más abajo — no se duplican acá.</div>
+    <div class="bio-ref">📚 Corteville JE et al., Am J Obstet Gynecol 1991/Obstet Gynecol 1992 (pelviectasia). SMFM Consult Series #57 (2021) (arteria umbilical única aislada). FMF/Nicolaides (megacystis/LUTO). Líquido amniótico y cervicometría: ver sus propios módulos más abajo — no se duplican acá.</div>
+  </div>
+</div>
+
+<!-- 2.6a Marcadores blandos 2T -->
+<div class="section-card">
+  <div class="section-head" onclick="toggleSection(this)">
+    <span class="icon">🔎</span><h2>Morfología — Marcadores blandos 2T</h2><span class="chevron">▼</span>
+  </div>
+  <div class="section-body" style="padding:14px 14px 4px">
+    <div class="note-box"><strong>Marcadores blandos aislados (SMFM #57, 2021):</strong> «aislado» = sin anomalía estructural, sin restricción del crecimiento y sin otro marcador blando tras una ecografía detallada. Si hay otro hallazgo, la Calculadora lo trata como NO aislado. Pliegue nucal, hueso nasal, fémur/húmero cortos, pelviectasia y arteria umbilical única se cargan en sus propias secciones.</div>
+    <div class="row2">
+      <div class="field"><label>Foco ecogénico intracardíaco</label>
+        <select id="mf_foco_ecogenico"><option value="">—</option><option value="ausente">Ausente (normal)</option><option value="presente">Presente (foco ecogénico en un ventrículo)</option></select>
+        <div class="hint">Variante normal en la mayoría; pico de ecogenicidad similar al hueso en el 4 cámaras</div>
+      </div>
+      <div class="field"><label>Intestino hiperecogénico</label>
+        <select id="mf_intestino_hiperecogenico"><option value="">—</option><option value="ausente">Ausente (normal)</option><option value="presente">Presente (ecogenicidad similar o mayor a la del hueso ilíaco) ⚠️</option></select>
+        <div class="hint">Medir con transductor de baja frecuencia/ganancia ajustada para no sobreestimar</div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Quiste(s) del plexo coroideo (2T)</label>
+        <select id="mf_quiste_plexo"><option value="">—</option><option value="ausente">Ausente (normal)</option><option value="presente">Presente (unilateral o bilateral)</option></select>
+        <div class="hint">Asociado a T18 (no a T21); suele resolverse hacia las 26–28 sem</div>
+      </div>
+    </div>
+    <div class="bio-ref">📚 SMFM Consult Series #57 (Am J Obstet Gynecol 2021;225:B2-B15) · Agathokleous M et al., UOG 2013;41:247-261 (meta-análisis de marcadores del 2T para T21).</div>
   </div>
 </div>
 
@@ -5868,8 +5895,8 @@ function calcular(){
       if(mm===null) return;
       const _corteLeve = (mfEg!==null && mfEg>=33) ? 7.0 : 4.0;
       const _corteObst = 10.0;
-      if(mm>_corteObst) add(DOM,'alto',`Pelviectasia renal ${lado} ${mm}mm (sospecha de uropatía obstructiva, &gt;${_corteObst}mm)`,'Derivar Medicina Fetal / urología fetal. Seguimiento ecográfico seriado. Evaluación postnatal de hidronefrosis.','Corteville JE et al., Am J Obstet Gynecol 1991 / Obstet Gynecol 1992');
-      else if(mm>=_corteLeve) add(DOM,'moderado',`Pelviectasia renal ${lado} ${mm}mm (marcador blando, ${_corteLeve}–${_corteObst}mm)`,'Marcador blando aislado — bajo VPP para aneuploidía (~1/340 si aislado). Seguimiento ecográfico y evaluación postnatal de dilatación pielocalicial.','Corteville JE et al., Am J Obstet Gynecol 1991 / Obstet Gynecol 1992');
+      if(mm>_corteObst) add(DOM,'alto',`Pelviectasia renal ${lado} ${mm}mm (sospecha de uropatía obstructiva, &gt;${_corteObst}mm)`,'Derivar Medicina Fetal / urología fetal. Seguimiento ecográfico seriado. Evaluación postnatal de hidronefrosis.','Corteville JE et al., Am J Obstet Gynecol 1991;165:384-8 · SMFM Consult Series #57 (2021)');
+      else if(mm>=_corteLeve) add(DOM,'moderado',`Pelviectasia renal ${lado} ${mm}mm (marcador blando, ${_corteLeve}–${_corteObst}mm)`,'Marcador blando aislado — bajo VPP para T21 (~1/340 en Corteville 1992). SMFM #57: sin estudio adicional de aneuploidía si el cribado (suero o ADN fetal libre) fue negativo; si no hubo cribado previo, asesorar y ofrecer ADN fetal libre. Ecografía a las ≥32 sem para decidir el seguimiento nefro-urológico postnatal.','Corteville JE et al., Am J Obstet Gynecol 1991;165:384-8 y Obstet Gynecol 1992;79:770-2 · SMFM Consult Series #57 (2021)');
     }
     _mfClasifPelv(mfPelvDer,'derecha');
     _mfClasifPelv(mfPelvIzq,'izquierda');
@@ -5880,7 +5907,7 @@ function calcular(){
     if(mfRinones==='ectopico') add(DOM,'moderado','Riñón en posición ectópica (pélvica)','Habitualmente hallazgo aislado sin compromiso funcional. Descartar anomalías asociadas. Seguimiento ecográfico de crecimiento renal.','ISUOG / Paladini & Volpe 2018');
     if(mfRinonesAspecto==='multiquistico') add(DOM,'alto','Riñón(es) multiquístico/displásico','Displasia renal multiquística — evaluar lateralidad y función del riñón contralateral. Si es bilateral: pronóstico ominoso (oligoamnios/anhidramnios severo asociado). Derivar Medicina Fetal / nefrología pediátrica.','ISUOG / Paladini & Volpe 2018');
 
-    if(sel('mf_cordon')==='arteria_unica') add(DOM,'moderado','Arteria umbilical única','Marcador blando — screening adicional de malformaciones asociadas (renal, cardíaca). Completar cribado de aneuploidía si no se hizo. Seguimiento ecográfico de crecimiento.','ISUOG / Paladini & Volpe 2018');
+    // Arteria umbilical única: se evalúa en el bloque «marcadores blandos aislados» (SMFM #57), después de los demás hallazgos.
 
     const mfMV=val('mf_megavejiga_mm'), mfMVDin=sel('mf_megavejiga_dinamica'), mfKeyhole=sel('mf_keyhole');
     if(mfMV!==null && mfEg!==null && mfEg>=16){
@@ -6005,6 +6032,37 @@ function calcular(){
         window._pasFlujo=f;
       }
     })();
+  })();
+
+  // ── Marcadores blandos 2T aislados — SMFM #57 (2021) + Agathokleous 2013 (2026-12-04, pedido de Carlos) ──
+  // «Aislado» (SMFM): sin anomalía estructural, sin RCIU y sin otro marcador blando. Escalonado:
+  // aislado → foco ecogénico/quiste de plexo/arteria única = bajo; intestino hiperecogénico = moderado; NO aislado = moderado.
+  (function(){
+    const DOM='MORFOLOGÍA FETAL (2T)';
+    const FUENTE='SMFM Consult Series #57 (Am J Obstet Gynecol 2021;225:B2-B15) · Agathokleous M et al., UOG 2013;41:247-261';
+    const eif=sel('mf_foco_ecogenico')==='presente', eb=sel('mf_intestino_hiperecogenico')==='presente', cpc=sel('mf_quiste_plexo')==='presente', sua=sel('mf_cordon')==='arteria_unica';
+    const nMarc=[eif,eb,cpc,sua].filter(Boolean).length;
+    if(!nMarc) return;
+    const otros=findings.filter(function(f){return f.domain===DOM && (f.nivel==='alto'||f.nivel==='moderado') && !/PAS|^Antecedente de|^Placenta|^Inserción marginal/.test(f.hallazgo||'');}).length;
+    const aislado=(nMarc===1 && otros===0);
+    const noAisl='Hallazgo NO aislado (hay otro marcador blando o anomalía asociada): no aplican las conductas de «aislado» de SMFM. Derivar a Medicina Fetal, recalcular el riesgo de aneuploidía y ofrecer ADN fetal libre o prueba diagnóstica según el riesgo y la preferencia de la paciente. ';
+    const tail=' Confirmar que no hay restricción del crecimiento (SMFM define «aislado» también sin RCIU).';
+    if(eif){
+      if(aislado) add(DOM,'bajo','Foco ecogénico intracardíaco aislado','Variante normal sin importancia clínica (LR+ para T21 ≈5,8 en el meta-análisis, con baja prevalencia de T21). Con cribado negativo (suero o ADN fetal libre): sin ecocardiografía, sin ecografía de control ni evaluación postnatal. Si NO hubo cribado previo: asesorar la probabilidad de T21 y ofrecer ADN fetal libre (o cuádruple test si no está disponible).'+tail,FUENTE);
+      else add(DOM,'moderado','Foco ecogénico intracardíaco (no aislado)',noAisl+'La ecocardiografía fetal se indica por el otro hallazgo, no por el foco ecogénico solo.',FUENTE);
+    }
+    if(eb){
+      if(aislado) add(DOM,'moderado','Intestino hiperecogénico aislado','Evaluar fibrosis quística (estudio de portadores/CFTR de la pareja) e infección fetal por CMV (serología materna/PCR en líquido amniótico según el caso). Ecografía en el 3.er trimestre para reevaluar y controlar el crecimiento. Sin estudio adicional de aneuploidía si el cribado fue negativo (suero o ADN fetal libre); si NO hubo cribado previo, asesorar y ofrecer ADN fetal libre (LR+ para T21 ≈11,4 en el meta-análisis).'+tail,FUENTE);
+      else add(DOM,'moderado','Intestino hiperecogénico (no aislado)',noAisl+'Mantener además el estudio de fibrosis quística y CMV, y la ecografía del 3.er trimestre.',FUENTE);
+    }
+    if(cpc){
+      if(aislado) add(DOM,'bajo','Quiste(s) del plexo coroideo aislado(s)','Variante normal sin importancia clínica; se asocia a T18, no a T21. Con cribado negativo (suero o ADN fetal libre): sin evaluación adicional, sin ecografía de control ni evaluación postnatal. Si NO hubo cribado previo: asesorar la probabilidad de T18 y ofrecer ADN fetal libre (o cuádruple test si no está disponible).'+tail,FUENTE);
+      else add(DOM,'moderado','Quiste(s) del plexo coroideo (no aislado)',noAisl+'Con otras anomalías la probabilidad de T18 es mayor: priorizar ADN fetal libre/diagnóstico invasivo según el caso.',FUENTE);
+    }
+    if(sua){
+      if(aislado) add(DOM,'bajo','Arteria umbilical única aislada','Según la Sociedad de Medicina Materno-Fetal (SMFM #57) no requiere estudio adicional de aneuploidía, aunque el cribado previo haya sido de bajo riesgo o rechazado. Ecografía en el 3.er trimestre para evaluar el crecimiento y considerar vigilancia fetal semanal desde las 36+0 sem.',FUENTE+' · ISUOG / Paladini & Volpe 2018');
+      else add(DOM,'moderado','Arteria umbilical única con otro hallazgo','No es aislada: completar el estudio de malformaciones asociadas (renal, cardíaca, esquelética) con ecocardiografía fetal y valorar aneuploidía según el resto de los hallazgos (ADN fetal libre o diagnóstico invasivo). Seguimiento ecográfico del crecimiento y derivación a Medicina Fetal.',FUENTE+' · ISUOG / Paladini & Volpe 2018');
+    }
   })();
 
   // ── Morfológica sin hallazgos (Sugerencia CaVeSal®) ──
