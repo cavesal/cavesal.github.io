@@ -2787,13 +2787,19 @@ document.addEventListener('DOMContentLoaded', function(){
 
     <!-- ECO 1T -->
     <p class="sub-title">ECO 1T (11–13+6 sem) — Doppler y marcadores PE</p>
-    <div class="note-box"><strong>IP medio de uterinas:</strong> percentil por EG (Gómez 2008); alterado &gt;P95. Sin EG se usa el P95 de 2.35 para 11–13+6 sem (Martin 2001). <strong>Arteria oftálmica:</strong> dato complementario del riesgo combinado; sin corte único validado en el 1T.</div>
+    <div class="note-box"><strong>IP medio de uterinas:</strong> criterio seleccionable. <b>Gómez 2008</b> (por defecto): percentil por EG, alterado &gt;P95. <b>ISUOG 2018</b>: corte fijo de 2.35 a las 11+0–13+6 sem (vía transabdominal). Sin EG se usa 2.35 (Martin 2001). <strong>Arteria oftálmica:</strong> dato complementario del riesgo combinado; sin corte único validado en el 1T.</div>
     <div class="row2"><div class="field"><label>EG al Doppler uterino (sem + días)</label>
         <div style="display:flex;gap:6px;align-items:center">
           <input type="number" id="uta1_eg" placeholder="ss" min="11" max="42" step="1" style="width:60px" oninput="calcUtMedio1T()">
           <span style="font-size:.8rem;color:var(--slate)">+</span>
           <input type="number" id="uta1_eg_dias" placeholder="dd" min="0" max="6" step="1" style="width:54px" oninput="calcUtMedio1T()">
-        </div></div></div>
+        </div></div>
+      <div class="field"><label>Criterio del IP uterino 1T</label>
+        <select id="uta1_crit" onchange="setUtCrit1T()">
+          <option value="gomez">Gómez 2008 · P95 por EG (por defecto)</option>
+          <option value="isuog">ISUOG 2018 · corte 2.35 (11+0–13+6 sem)</option>
+        </select>
+        <div class="hint" id="uta1_crit_info"></div></div></div>
     <div class="row2">
       <div class="field">
         <label>Art. Uterina Derecha — IP</label>
@@ -4228,7 +4234,7 @@ Microcefalia: CC &lt;p3 para EG.</div>
       <strong style="color:var(--navy)">Serología — Rubéola:</strong> CDC · OPS/PAHO · ACOG<br>
       <strong style="color:var(--navy)">Colestasis intrahepática del embarazo (CIE):</strong> MSPBS/SPGO. Manual Nacional de Normas de Atención de las Principales Patologías Obstétricas 2018, cap. 5 (criterio nacional) · Guía Perinatal MINSAL Chile 2015 (cap. 11) · RCOG Green-top Guideline No. 43 (2022; diagnóstico ≥19 µmol/L y momento del parto por ácidos biliares) · SFMFM Consult Series No. 53 · Williamson C et al. <em>Lancet</em> 2018;391:1683–96 · Ovadia C et al. <em>Lancet</em> 2019;393:899–909 · ACOG · EASL · <em>Clasificación regional: ictérica (bili &gt;1.2 + enzimas↑) → 36 sem · anictérica → 38 sem</em><br>
       <strong style="color:var(--navy)">ACM PSV — anemia fetal:</strong> Algoritmo propio CaVeSal® · Basado en: Mari G et al. NEJM 2000;342:9-14<br>
-      <strong style="color:var(--navy)">IP medio de arterias uterinas por EG:</strong> Algoritmo propio CaVeSal® · Basado en: Gómez O et al. UOG 2008;32:128-132 · Martin AM et al. UOG 2001;18:583-586<br>
+      <strong style="color:var(--navy)">IP medio de arterias uterinas por EG:</strong> Algoritmo propio CaVeSal® · Basado en: Gómez O et al. UOG 2008;32:128-132 · Martin AM et al. UOG 2001;18:583-586 · Sotiriadis A et al. (ISUOG Pre-eclampsia Task Force). ISUOG Practice Guidelines: pre-eclampsia. UOG 2019;53:7-22 · O'Gorman N et al. Womens Health 2016;12:199-207 · Bonacina E et al. UOG 2025;65:63-70 · Mendoza M et al. UOG 2021;57:84-90<br>
       <strong style="color:var(--navy)">Arteria oftálmica:</strong> Gana N et al. UOG 2022;59:731-736 · de Oliveira CA et al. J Ultrasound Med 2013;32:609-616 · Diniz ALD et al. Int J Gynaecol Obstet 2008;100:216-220<br>
       <strong style="color:var(--navy)">Cerebelo (DTC):</strong> Algoritmo propio CaVeSal® · Basado en: Snijders RJM, Nicolaides KH. UOG 1994;4:34-48<br>
       <strong style="color:var(--navy)">Húmero y fémur por EG:</strong> Algoritmo propio CaVeSal® · Basado en: Chitty LS, Altman DG. BJOG 2002;109:919-929<br>
@@ -4456,14 +4462,30 @@ function _zPc(z){var t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2);
 function utPercentil(pi,egSem){var r=utRef(egSem);if(!r||!pi)return null;return _zPc((Math.log(pi)-r.m)/r.sd);}
 function egUt1T(){return leerEGDecimal('uta1_eg','uta1_eg_dias');}
 function egUt2T(){return leerEGDecimal('uta2_eg','uta2_eg_dias');}
-function clPI1T(v){if(v===null)return null;var r=utRef(egUt1T());if(r)return v>r.p95?'alto':'normal';return v>=2.35?'alto':'normal';}
+// Criterio del IP uterino 1T seleccionable: 'gomez' (por defecto) o 'isuog' (ISUOG 2018: P95 transabdominal 2.35 a 11+0–13+6 sem)
+var UT_CRIT_KEY='cavesal_uta1_crit';
+function critUt1T(){var e=document.getElementById('uta1_crit');return(e&&e.value==='isuog')?'isuog':'gomez';}
+function setUtCrit1T(){try{localStorage.setItem(UT_CRIT_KEY,critUt1T());}catch(e){}utInfo();actualizarPaneles();}
+function initUtCrit1T(){var e=document.getElementById('uta1_crit');if(!e)return;try{var v=localStorage.getItem(UT_CRIT_KEY);if(v==='isuog'||v==='gomez')e.value=v;}catch(x){}utInfo();}
+document.addEventListener('DOMContentLoaded',initUtCrit1T);
+// Devuelve el criterio efectivamente aplicado: {tipo:'isuog'|'gomez'|'martin', p95, etiqueta, aviso}
+function utCrit1T(){
+  var eg=egUt1T(), sel=critUt1T();
+  if(sel==='isuog' && (!eg || (eg>=11 && eg<14))) return {tipo:'isuog',p95:2.35,etiqueta:'ISUOG 2018 · P95 11+0–13+6 sem: 2.35',aviso:''};
+  var r=utRef(eg);
+  if(r) return {tipo:'gomez',p95:r.p95,etiqueta:'Gómez 2008 · P95 a las '+semDias(eg)+' sem: '+r.p95.toFixed(2),aviso:(sel==='isuog'?'EG fuera de 11+0–13+6 sem: se aplicó Gómez':'')};
+  return {tipo:'martin',p95:2.35,etiqueta:'Sin EG: corte 2.35 (Martin 2001)',aviso:''};
+}
+function clPI1T(v){if(v===null)return null;var c=utCrit1T();return((c.tipo==='gomez')?v>c.p95:v>=c.p95)?'alto':'normal';}
 function clPI2T(v){if(v===null)return null;var r=utRef(egUt2T());if(!r)return'sinEG';return v>r.p95?'alto':'normal';}
 function utTxt(v,eg){var r=utRef(eg);if(!r)return '';return 'P'+utPercentil(v,eg)+' · P95 a las '+semDias(eg)+' sem: '+r.p95.toFixed(2);}
 function utInfo(){
   var v1=parseFloat((document.getElementById('pi1t')||{}).value)||null, e1=egUt1T(), h1=document.getElementById('uta1_info');
-  if(h1){ if(v1&&utRef(e1)) h1.innerHTML=utTxt(v1,e1)+(clPI1T(v1)==='alto'?' · <b style="color:var(--red)">ALTERADO</b>':' · normal');
-    else if(v1) h1.innerHTML='Sin EG: P95 de 2.35 para 11–13+6 sem (Martin 2001)'+(v1>=2.35?' · <b style="color:var(--red)">ALTERADO</b>':' · normal');
-    else h1.innerHTML='Calculado automáticamente · o ingresar directo · alterado &gt;P95 para la EG'; }
+  if(h1){ var c1=utCrit1T(), a1=(c1.aviso?' · <span style="color:var(--amber)">'+c1.aviso+'</span>':''), f1=(v1?(clPI1T(v1)==='alto'?' · <b style="color:var(--red)">ALTERADO</b>':' · normal'):'');
+    if(v1&&c1.tipo==='gomez') h1.innerHTML=utTxt(v1,e1)+f1+a1;
+    else if(v1) h1.innerHTML=c1.etiqueta+f1+a1;
+    else h1.innerHTML='Calculado automáticamente · o ingresar directo · alterado &gt;P95 según el criterio elegido'; }
+  var ci=document.getElementById('uta1_crit_info'); if(ci){ var cc=utCrit1T(); ci.innerHTML='Criterio aplicado: <b>'+cc.etiqueta+'</b>'+(cc.aviso?' · <span style="color:var(--amber)">'+cc.aviso+'</span>':''); }
   var v2=parseFloat((document.getElementById('pi2t')||{}).value)||null, e2=egUt2T(), h2=document.getElementById('uta2_info');
   if(h2){ if(v2&&utRef(e2)) h2.innerHTML=utTxt(v2,e2)+(clPI2T(v2)==='alto'?' · <b style="color:var(--red)">ALTERADO</b>':' · normal');
     else if(v2) h2.innerHTML='<b style="color:var(--amber)">Ingresá la EG para clasificar</b>';
@@ -5633,7 +5655,7 @@ function calcular(){
 
   // PI uterinas 1T
   if(pi1t!==null){
-    if(clPI1T(pi1t)==='alto') add('ECOGRAFÍA 1T','alto',`IP medio de uterinas 1T ${pi1t} (>P95${utRef(egUt1T())?' · '+utTxt(pi1t,egUt1T()):' · corte 2.35'})`,'Alto riesgo PE. AAS indicado. AAS ~150 mg cada noche desde 11–14+6 sem hasta 36 sem, el parto o el diagnóstico de PE (FIGO 2019, pauta preferida por CaVeSal). Alternativa: 81 mg/día desde 12–28 sem (idealmente antes de 16) hasta el parto (ACOG PB 222, 2020). PlGF si disponible. Reevaluar PI uterinas en 2T.','Gómez 2008 / Martin 2001 / FIGO 2019 / ACOG');
+    if(clPI1T(pi1t)==='alto') add('ECOGRAFÍA 1T','alto',`IP medio de uterinas 1T ${pi1t} (>P95 · criterio: ${utCrit1T().etiqueta})`,'Alto riesgo PE. AAS indicado. AAS ~150 mg cada noche desde 11–14+6 sem hasta 36 sem, el parto o el diagnóstico de PE (FIGO 2019, pauta preferida por CaVeSal). Alternativa: 81 mg/día desde 12–28 sem (idealmente antes de 16) hasta el parto (ACOG PB 222, 2020). PlGF si disponible. Reevaluar PI uterinas en 2T.','ISUOG 2018 / Gómez 2008 / Martin 2001 / FIGO 2019 / ACOG');
   }
   // Doppler AO 1T: dato complementario del riesgo combinado (Gana 2022) — sin alerta por corte único
   // PAPP-A como marcador PE/RCIU
@@ -6346,7 +6368,7 @@ function calcular(){
     }
     if(hayPE){
       html+=`<div class="sum-panel pe-sum"><h4>🩺 Biomarcadores PE</h4><div class="sum-mini">`;
-      if(pi1t!==null) html+=`<div class="sum-mini-row"><span class="sm-label">PI ut. 1T</span><span class="sm-val" style="color:${clPI1==='alto'?'var(--red)':'var(--green)'}">${pi1t} ${clPI1==='alto'?'⚠️ &gt;P95':'Normal'}</span></div>`;
+      if(pi1t!==null) html+=`<div class="sum-mini-row"><span class="sm-label">PI ut. 1T</span><span class="sm-val" style="color:${clPI1==='alto'?'var(--red)':'var(--green)'}">${pi1t} ${clPI1==='alto'?'⚠️ &gt;P95':'Normal'} <small style="color:var(--slate)">(${utCrit1T().tipo==='isuog'?'ISUOG':utCrit1T().tipo==='gomez'?'Gómez':'2.35'})</small></span></div>`;
       if(ao!==null) html+=`<div class="sum-mini-row"><span class="sm-label">AO ratio</span><span class="sm-val" style="color:var(--slate)">${ao} Informativo</span></div>`;
       if(pigf1t!==null) html+=`<div class="sum-mini-row"><span class="sm-label">PlGF 1T</span><span class="sm-val" style="color:${clPG==='alto'?'var(--red)':clPG==='moder'?'var(--amber)':'var(--green)'}">${pigf1t} MoM</span></div>`;
       if(pi2t!==null) html+=`<div class="sum-mini-row"><span class="sm-label">PI ut. 2T</span><span class="sm-val" style="color:${clPI2==='alto'?'var(--red)':clPI2==='sinEG'?'var(--amber)':'var(--green)'}">${pi2t} ${clPI2==='alto'?'⚠️ &gt;P95':clPI2==='sinEG'?'sin EG':'Normal'}</span></div>`;
