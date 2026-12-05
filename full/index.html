@@ -4291,8 +4291,8 @@ Microcefalia: CC &lt;p3 para EG.</div>
       <strong style="color:var(--navy)">Crecimiento fetal / PEG / RCIU:</strong> Algoritmo propio CaVeSal® · Basado en: Figueras F et al. EJOGRB 2008;136:20-24 (ajuste por sexo) · Stirnemann J, Salomon LJ, Papageorghiou AT. UOG 2020;56:946-948 (INTERGROWTH-21st, PFE de Hadlock) · Hadlock FP et al. AJOG 1985;151:333-337 · Protocolo MFB Nov 2024 · ISUOG Delphi Consensus 2020<br>
       <strong style="color:var(--navy)">Doppler AU, ACM e ICP:</strong> Algoritmo propio CaVeSal® · Basado en: Ciobanu A et al. (FMF) UOG 2019;53:465-472 (AU, ACM e ICP)<br>
       <strong style="color:var(--navy)">Doppler hemodinámico avanzado (DV, TR, AoI, VUP):</strong> Baschat AA. Obstet Gynecol 2011 · TRUFFLE Study Group. UOG 2020 · ISUOG Practice Guidelines RCIU 2020 · Gratacós E &amp; Torres X. MFB Protocol 2023<br>
-      <strong style="color:var(--navy)">Maduración pulmonar fetal (corticoides):</strong> ACOG CO 713 (2017) y Advisory 2021 · SMFM Consult 58 (2021) y 71 (2024) · RCOG GTG 74 (2022) · NICE NG25 · FIGO 2021/2023 · OMS 2022 · ALPS (Gyamfi-Bannerman, NEJM 2016; JAMA 2024)<br>
-      <strong style="color:var(--navy)">Neuroprotección con MgSO₄:</strong> OMS 2015 (&lt;32 sem) · NICE NG25 (ofrecer 24+0–29+6; considerar 30+0–33+6) · FIGO 2021 · ACOG CO 455 · RCOG GTG 31 (2024) · Medicina Fetal Barcelona 2024 (RCIU, &lt;34 sem) · MAGENTA (Crowther, JAMA 2023) · Cochrane 2024 (Shepherd)<br>
+      <strong style="color:var(--navy)">Maduración pulmonar fetal (corticoides):</strong> corte de la app: MSPBS Paraguay 2018 (24+0 a 34+0) · variantes: ACOG CO 713 (2017) y Advisory 2021 · SMFM Consult 58 (2021) y 71 (2024) · RCOG GTG 74 (2022) · NICE NG25 · FIGO 2021/2023 · OMS 2022 · ALPS (Gyamfi-Bannerman, NEJM 2016; JAMA 2024)<br>
+      <strong style="color:var(--navy)">Neuroprotección con MgSO₄:</strong> corte de la app: MSPBS Paraguay (&lt;32 sem) · variantes: OMS 2015 (&lt;32 sem) · NICE NG25 (ofrecer 24+0–29+6; considerar 30+0–33+6) · FIGO 2021 · ACOG CO 455 · RCOG GTG 31 (2024) · Medicina Fetal Barcelona 2024 (RCIU, &lt;34 sem) · MAGENTA (Crowther, JAMA 2023) · Cochrane 2024 (Shepherd)<br>
       <strong style="color:var(--navy)">Serología — VIH en embarazo:</strong> ETMI Plus Paraguay 2024 · DHHS Guidelines 2024 · OPS/PAHO · ACOG Practice Bulletin<br>
       <strong style="color:var(--navy)">Serología — Sífilis:</strong> CDC STI Treatment Guidelines 2021 · OPS Eliminación TV 2024 · ETMI Plus 2024 · ACOG<br>
       <strong style="color:var(--navy)">Serología — Toxoplasmosis:</strong> SFMFM Consult Series · Montoya &amp; Remington 2008 · OPS 2024<br>
@@ -4805,7 +4805,7 @@ function actualizarPE2T(){
   html+='</div>';
 
   let interp='';
-  if(clsf==='inminente') interp=`<strong>⚠️ PE INMINENTE (sFlt-1/PlGF &gt;655):</strong> Hospitalización urgente. Maduración pulmonar 24+0–33+6 (34+0–36+6: individualizar; ver tabla de guías). Sulfato de magnesio. Finalización individualizada según EG y condición materno-fetal.`;
+  if(clsf==='inminente') interp=`<strong>⚠️ PE INMINENTE (sFlt-1/PlGF &gt;655):</strong> Hospitalización urgente. Maduración pulmonar si &lt;34 sem. Sulfato de magnesio. Finalización individualizada según EG y condición materno-fetal.`;
   else if(clsf==='sospecha') interp=`<strong>Alta sospecha PE:</strong> sFlt-1/PlGF sobre umbral. Proteinuria 24h, función hepática y renal. Hospitalización si compromiso materno o fetal.`;
   else if(clsf==='interm') interp=`<strong>Zona intermedia sFlt-1/PlGF:</strong> Repetir en 1–2 semanas. Vigilar PA diaria, proteinuria. Si progresión: hospitalizar.`;
   else if(clsf==='descarta') interp=`sFlt-1/PlGF ≤38 descarta desarrollo de PE en la próxima semana (VPN &gt;99%). Control habitual.`;
@@ -5169,7 +5169,7 @@ function calcular(){
   if(chk('e_tra')) add('EMBARAZO ACTUAL','moderado','Concepción por TRA','Mayor riesgo placenta previa, PE y gemelar. Vigilancia habitual de TRA.','ACOG / ESHRE');
   if(chk('e_sang')) add('EMBARAZO ACTUAL','alto','Sangrado vaginal','Descartar placenta previa, DPPNI, aborto. ECO urgente. Reposo relativo.','ACOG');
   if(chk('e_pp')) add('EMBARAZO ACTUAL','alto','Placenta previa','ECO seriada (migración). Sin relaciones sexuales. Cesárea programada sem 36–37. Banco de sangre.','ACOG / RCOG');
-  if(chk('e_apt')) add('EMBARAZO ACTUAL','alto','Amenaza de parto pretérmino','Tocolisis si indicada (<34 sem). Corticoides: 24+0–33+6 recomendar; 34+0–36+6 individualizar (ACOG/SMFM, RCOG hasta 34+6, NICE hasta 35+6; FIGO y OMS no de rutina). Sulfato Mg (neuroprotección): <30 sem ofrecer; 30+0–33+6 considerar (NICE/RCOG/FIGO; OMS <32 sem; MAGENTA 2023 sin beneficio demostrado en 30–33+6). Cultivo vaginal.','ACOG / SMFM / NICE / RCOG / FIGO / OMS');
+  if(chk('e_apt')) add('EMBARAZO ACTUAL','alto','Amenaza de parto pretérmino','Tocolisis si indicada (<34 sem). Betametasona 24+0–34+0 (corte de la app: MSPBS Paraguay). Sulfato Mg (neuroprotección) <32 sem (MSPBS). Otras guías: corticoides 34+0–36+6 individualizar (ACOG/SMFM, RCOG hasta 34+6, NICE hasta 35+6; FIGO y OMS no de rutina); sulfato Mg NICE/RCOG ofrecer 24+0–29+6 y considerar 30+0–33+6 (MAGENTA 2023 sin beneficio demostrado en 30–33+6). Ver tabla «Otras guías» del módulo RCIU. Cultivo vaginal.','MSPBS Paraguay / ACOG / SMFM / NICE / RCOG / FIGO / OMS');
   if(chk('e_cx')) add('EMBARAZO ACTUAL','alto','Cérvix corto (<25 mm)','Progesterona vaginal 200 mg/noche. Cerclaje si <15 mm + antecedente. Reposo pélvico. Cervicometría c/2 sem.','FMF / ACOG');
   if(chk('e_coombs')||chk('e_rh')) add('EMBARAZO ACTUAL','moderado','Isoinmunización / Rh negativa','Titulación c/4 sem si Coombs+. Doppler ACM si título ≥1/16. Ig anti-D profiláctica en Rh- no sensibilizada.','FMF / ACOG');
   if(chk('e_poli')) add('EMBARAZO ACTUAL','moderado','Polihidramnios','Descartar DG, infección, malformación, isoinmunización. ECO morfológica. Biometría seriada.','ACOG');
@@ -5580,7 +5580,7 @@ function calcular(){
     if(tgo&&tgo>70) hellpStr.push(`TGO ${tgo} UI/L`);
     if(tgp&&tgp>70) hellpStr.push(`TGP ${tgp} UI/L`);
     if(ldh&&ldh>600) hellpStr.push(`LDH ${ldh} UI/L`);
-    add('LABORATORIO','alto',`Sospecha HELLP: ${hellpStr.join(' · ')}`,'Asociar con recuento plaquetario urgente. Si plaquetas <100.000 + TGO/LDH elevadas: criterio HELLP. Hospitalización inmediata. Maduración pulmonar 24+0–33+6 (34+0–36+6: individualizar; ver tabla de guías). Finalización individualizada.','ACOG / ISSHP');
+    add('LABORATORIO','alto',`Sospecha HELLP: ${hellpStr.join(' · ')}`,'Asociar con recuento plaquetario urgente. Si plaquetas <100.000 + TGO/LDH elevadas: criterio HELLP. Hospitalización inmediata. Maduración pulmonar si <34 sem. Finalización individualizada.','ACOG / ISSHP');
   } else {
     if(tgo!==null&&tgo>40) add('LABORATORIO','moderado',`TGO ${tgo} UI/L (↑)`,'Transaminasas elevadas. Descartar colestasis gestacional, hepatitis. Vigilar evolución.','ACOG');
     if(ldh!==null&&ldh>400) add('LABORATORIO','moderado',`LDH ${ldh} UI/L (↑)`,'LDH moderadamente elevada. Vigilar en contexto de HTA y trombocitopenia.','ACOG');
@@ -6313,7 +6313,7 @@ function calcular(){
   }
   if(sflt!==null){
     const cl=clSflt(sflt,sflt_eg);
-    if(cl==='inminente') add('ECOGRAFÍA 2T/3T','alto',`sFlt-1/PlGF ${sflt} (>655 – PE INMINENTE)`,'HOSPITALIZACIÓN URGENTE. Maduración pulmonar 24+0–33+6 (34+0–36+6: individualizar; ver tabla de guías). Sulfato Mg. Finalización individualizada.','Roche / BRAHMS / ISSHP');
+    if(cl==='inminente') add('ECOGRAFÍA 2T/3T','alto',`sFlt-1/PlGF ${sflt} (>655 – PE INMINENTE)`,'HOSPITALIZACIÓN URGENTE. Maduración pulmonar si <34 sem. Sulfato Mg. Finalización individualizada.','Roche / BRAHMS / ISSHP');
     else if(cl==='sospecha') add('ECOGRAFÍA 2T/3T','alto',`sFlt-1/PlGF ${sflt} (sospecha PE)`,'Alta sospecha PE. Proteinuria 24h, función hepática/renal. Hospitalización si compromiso.','Roche / BRAHMS');
     else if(cl==='interm') add('ECOGRAFÍA 2T/3T','moderado',`sFlt-1/PlGF ${sflt} (zona intermedia)`,'Repetir en 1–2 sem. Vigilar PA y proteinuria. Si progresivo: hospitalizar.','Roche / BRAHMS');
     else if(cl==='descarta') add('ECOGRAFÍA 2T/3T','bajo',`sFlt-1/PlGF ${sflt} (≤38 – descarta PE 1 sem)`,'VPN >99% para PE próxima semana. Control habitual.','Roche / BRAHMS');
@@ -7338,14 +7338,14 @@ function calcDopplerPercentil(){
       _doppAvHTML='<div class="alerta-box alto" style="margin-top:8px"><strong>⚠️ Doppler avanzado alterado — EG ' + egSemDopp + ' sem (&lt;32 sem)</strong><br>'
         +'<span style="font-size:.74rem;line-height:1.6">'
         +'<strong>Maduracion pulmonar:</strong> Betametasona 12mg IM c/24h x2 dosis (si no recibio en las ultimas 2 sem). Ref: ACOG CO 713 / RCOG GTG 74 / MFB 2024 (RCIU: segun estadio).<br>'
-        +'<strong>Neuroproteccion:</strong> Sulfato de magnesio 4g IV en 20 min + 1g/h hasta el parto (NICE/FIGO). Ref: MFB 2024 (&lt;34 sem) / NICE NG25 / OMS 2015.<br>'
+        +'<strong>Neuroproteccion:</strong> Sulfato de magnesio 4g IV en 20 min + 1g/h hasta el parto (NICE/FIGO). Ref: MSPBS (&lt;32 sem, corte de la app) / MFB 2024 (RCIU, &lt;34 sem) / NICE NG25 / OMS 2015.<br>'
         +'<strong>Finalizacion:</strong> Coordinar con neonatologia. Derivar a centro de alta complejidad.'
         +'</span></div>';
     } else if(egSemDopp < 34){
       _doppAvHTML='<div class="alerta-box alto" style="margin-top:8px"><strong>⚠️ Doppler avanzado alterado — EG ' + egSemDopp + ' sem (&lt;34 sem)</strong><br>'
         +'<span style="font-size:.74rem;line-height:1.6">'
         +'<strong>Maduracion pulmonar:</strong> Betametasona 12mg IM c/24h x2 dosis. Ref: ACOG CO 713 / RCOG GTG 74 / MFB 2024.<br>'
-        +'<strong>Neuroproteccion:</strong> MFB (RCIU): sulfato de magnesio con &lt;34 sem, idealmente &gt;4 h antes del nacimiento. NICE/RCOG: considerar entre 30+0 y 33+6 (MAGENTA 2023 sin beneficio demostrado); OMS &lt;32 sem.<br>'
+        +'<strong>Neuroproteccion:</strong> MFB (RCIU): sulfato de magnesio con &lt;34 sem, idealmente &gt;4 h antes del nacimiento. corte general de la app (MSPBS): &lt;32 sem. NICE/RCOG: considerar entre 30+0 y 33+6 (MAGENTA 2023 sin beneficio demostrado).<br>'
         +'<strong>Finalizacion:</strong> Segun evolucion clinica y biofisico. Coordinar con neonatologia.'
         +'</span></div>';
     } else {
@@ -7841,9 +7841,11 @@ var RCIU_CORT = [
   ['NICE','Discutir caso a caso','Ofrecer','Considerar hasta 35+6'],
   ['FIGO','Según contexto y práctica','Recomendar','No rutinario; depende del contexto'],
   ['OMS','No rutinario','Recomendar con condiciones asistenciales','No recomendado rutinariamente'],
+  ['MSPBS Paraguay (corte de la app)','—','Recomendar (24+0 a 34+0)','Desde 34+1 ya no'],
   ['Medicina Fetal Barcelona (RCIU)','—','Por estadio: II desde 31 sem; III desde 26 sem; IV desde 25+5 (26 sem sin esperar la confirmación); I solo si se finaliza antes de las 34 sem','Fuera del rango de maduración del protocolo (25+5 a 34+6)']
 ];
 var RCIU_MG = [
+  ['MSPBS Paraguay (corte de la app)','Menos de 32 sem (Código Rojo, 2.ª ed. 2021)'],
   ['OMS','Parto inminente antes de las 32 sem'],
   ['NICE','23+0–23+6: discutir; 24+0–29+6: ofrecer; 30+0–33+6: considerar (parto establecido o previsto en 24 h)'],
   ['FIGO','Recomendar desde la viabilidad hasta las 30 sem; considerar después, antes de 32–34 sem, según contexto'],
@@ -7868,7 +7870,7 @@ function _rciuTabla(cab, filas){
 }
 function _rciuOtrasHTML(){
   return '<details style="margin-top:10px"><summary style="cursor:pointer;font-size:.74rem;font-weight:700;color:var(--navy)">📚 Otras guías: edades de nacimiento, corticoides y sulfato de magnesio</summary>'
-    +'<div style="font-size:.66rem;color:var(--slate);margin:6px 0 2px">El motor de arriba usa Medicina Fetal Barcelona 2024. Las demás guías se muestran como referencia; entre ellas hay variantes.</div>'
+    +'<div style="font-size:.66rem;color:var(--slate);margin:6px 0 2px">El motor de arriba usa Medicina Fetal Barcelona 2024 para el RCIU. Para corticoides y sulfato fuera del RCIU, el corte de la app es MSPBS Paraguay. Las demás guías se muestran como referencia; entre ellas hay variantes.</div>'
     +'<div style="font-size:.7rem;font-weight:700;color:var(--navy);margin-top:6px">Edades de nacimiento</div>'
     +_rciuTabla(['Hallazgo','FIGO 2021','ISUOG 2020','SMFM 2020','RCOG 2024'],RCIU_OTRAS)
     +'<div style="font-size:.7rem;font-weight:700;color:var(--navy)">Corticoides prenatales</div>'
@@ -7960,7 +7962,7 @@ function calcRCIUMFB(){
     else if(eg>=cDesde) cortEst=' La EG actual ('+_rciuEGtxt(eg)+') está dentro de la ventana: indicar ahora.';
     else cortEst=' '+_rciuFalta(eg,cDesde);
   }
-  var cortComun='Rango de maduración del protocolo: 25+5 a 34+6 sem (escrito «25.5–34.6»). Esquema: betametasona 12 mg IM cada 24 h × 2. Si ya se cumplen criterios de finalización sin maduración previa: completar las 2 dosis y finalizar a las 6–12 h (RCTG patológico en estadio IV: no esperar). Dosis de rescate solo ante una nueva indicación de finalización a los 7 o 14 días.';
+  var cortComun='Rango de maduración del protocolo de Barcelona (RCIU): 25+5 a 34+6 sem (escrito «25.5–34.6»). Esquema: betametasona 12 mg IM cada 24 h × 2. Si ya se cumplen criterios de finalización sin maduración previa: completar las 2 dosis y finalizar a las 6–12 h (RCTG patológico en estadio IV: no esperar). Dosis de rescate solo ante una nueva indicación de finalización a los 7 o 14 días.';
   var mg=(eg<34)
     ?'Sulfato de magnesio: menos de 34 sem, idealmente más de 4 h antes del nacimiento (MFB). Esquema 4 g IV + 1 g/h hasta el nacimiento o máx. 24 h (NICE/FIGO).'
     :'Sulfato de magnesio: EG ≥ 34 sem, no corresponde para neuroprotección según MFB.';

@@ -1,5 +1,5 @@
 /* CaVeSal® Calculadora prenatal — full. Red primero para páginas y scripts; copia guardada solo sin internet. */
-const CACHE = "cavesal-full-v59";
+const CACHE = "cavesal-full-v60";
 
 self.addEventListener("install", e => {
   e.waitUntil(
