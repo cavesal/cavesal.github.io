@@ -1300,8 +1300,8 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
     <div class="row3">
       <div class="field"><label>Talla (cm)</label><input type="number" id="talla" placeholder="165" oninput="syncMetabolismo()"></div>
-      <div class="field"><label>Peso pregest. (kg)</label><input type="number" id="pesoPreg" placeholder="60" step="0.1" oninput="syncMetabolismo()"></div>
-      <div class="field"><label>Peso actual (kg)</label><input type="number" id="pesoActual" placeholder="68" step="0.1" oninput="syncMetabolismo()"></div>
+      <div class="field"><label>Peso pregest. (kg)</label><input type="number" id="pesoPreg" placeholder="60" step="0.1" oninput="syncMetabolismo();if(typeof calcTromboSAF==='function')calcTromboSAF()"></div>
+      <div class="field"><label>Peso actual (kg)</label><input type="number" id="pesoActual" placeholder="68" step="0.1" oninput="syncMetabolismo();if(typeof calcTromboSAF==='function')calcTromboSAF()"></div>
     </div>
     <div class="row2">
       <div class="field"><label for="pas">PA Sistólica (mmHg)</label><input type="number" id="pas" placeholder="120" oninput="syncHTA()"></div>
@@ -7216,7 +7216,15 @@ function calcTromboSAF(){
   var box=function(cls,titulo,cuerpo){
     return '<div class="alerta-box '+cls+'" style="margin-bottom:8px"><div style="font-size:.82rem;font-weight:800;margin-bottom:4px">'+titulo+'</div><div style="font-size:.74rem;line-height:1.5">'+cuerpo+'</div></div>';
   };
-  var HBPM='HBPM profiláctica (p. ej. enoxaparina 40 mg/24 h; ajustar por peso y función renal)';
+  // Dosis profiláctica de enoxaparina por peso: tabla de Emergencias CaVeSal® (Grillo-Ardila 2017 · MSPBS); no es un valor fijo.
+  var kgP=(function(){var a=parseFloat((document.getElementById('pesoActual')||{}).value),b=parseFloat((document.getElementById('pesoPreg')||{}).value);return (!isNaN(a)&&a>0)?a:((!isNaN(b)&&b>0)?b:null);})();
+  var dosisTxt='enoxaparina profiláctica según el peso: <50 kg 20 mg · 50–90 kg 40 mg · 91–130 kg 60 mg · 131–170 kg 80 mg/día (tabla de Emergencias); ajustar según función renal (evitar con TFG <30 mL/min)';
+  if(kgP!==null){
+    var dmg=kgP<50?'20 mg':(kgP<=90?'40 mg':(kgP<=130?'60 mg':(kgP<=170?'80 mg':null)));
+    dosisTxt=(dmg?'con el peso cargado ('+kgP+' kg): enoxaparina '+dmg+'/día':'con el peso cargado ('+kgP+' kg, >170 kg): la tabla no lo incluye; valorar con hematología (borrador MSPBS: 0,6 mg/kg/día)')+'; tabla completa en Emergencias y en «TEV — Esquemas de HBPM»; ajustar según función renal (evitar con TFG <30 mL/min)';
+  }
+  var HBPM='HBPM profiláctica';
+  var dosisLinea='<div style="margin-top:4px"><b>Dosis de HBPM profiláctica:</b> '+dosisTxt+'.</div>';
 
   // ── 1. TROMBOFILIA HEREDITARIA ──
   if(anyH){
@@ -7262,12 +7270,14 @@ function calcTromboSAF(){
       var cuerpo='<div><b>Clasificación:</b> '+(alto?'trombofilia de alto riesgo':'trombofilia de bajo riesgo')+' ('+nom.join(' + ')+')'+(fam?' · antecedente familiar de TVP/TEP':'')+'.</div>';
       if(!pos) cuerpo+='<div style="margin-top:4px"><b>Anteparto:</b> '+ante+'</div>';
       cuerpo+='<div style="margin-top:4px"><b>Posparto:</b> '+post+'</div>';
+      var conHBPM=((pos?'':ante)+post).indexOf('HBPM')>=0;
+      if(conHBPM) cuerpo+=dosisLinea;
       if(pre) cuerpo+='<div style="margin-top:4px"><b>Preconcepcional:</b> no se indica AAS ni HBPM de forma automática antes del embarazo. Ácido fólico 0,4–0,8 mg/día (dosis alta solo con sus indicaciones). Planificar con hematología la profilaxis del embarazo y del puerperio según lo indicado arriba.</div>';
       cuerpo+='<div style="margin-top:4px">'+comun+'</div>';
       var rpl=((val('abortos')||0)>=2||obs==='crit1');
       if(rpl) cuerpo+='<div style="margin-top:4px"><b>Pérdida gestacional recurrente con trombofilia hereditaria:</b> en ALIFE2 la HBPM no aumentó los nacidos vivos (72 % vs 71 %, OR 1,08; IC 95 % 0,65–1,78); no indicarla solo por esa razón.</div>';
       h+=box(alto?'alto':'moder','Trombofilia hereditaria — '+(alto?'alto riesgo':'bajo riesgo'),cuerpo);
-      res.push({nivel:alto?'alto':'moderado',hallazgo:'Trombofilia hereditaria de '+(alto?'alto':'bajo')+' riesgo ('+nom.join(' + ')+')',conducta:(pos?'':'Anteparto: '+ante+' ')+'Posparto: '+post+' '+comun,fuente:'ASH 2018 (Bates) / ASH Latinoamérica 2023 (Neumann)',domain:'LABORATORIO'});
+      res.push({nivel:alto?'alto':'moderado',hallazgo:'Trombofilia hereditaria de '+(alto?'alto':'bajo')+' riesgo ('+nom.join(' + ')+')',conducta:(pos?'':'Anteparto: '+ante+' ')+'Posparto: '+post+' '+(conHBPM?'Dosis: '+dosisTxt+'. ':'')+comun,fuente:'ASH 2018 (Bates) / ASH Latinoamérica 2023 (Neumann)',domain:'LABORATORIO'});
     }
     if(psSosp){
       h+=box('moder','Proteína S funcional baja: no confirma déficit',
@@ -7315,11 +7325,11 @@ function calcTromboSAF(){
       var esc='', manejo='';
       if(clinTrom){
         esc='SAF trombótico'; cls='alto'; nivel='alto';
-        manejo='AAS en dosis baja + HBPM en dosis terapéutica durante el embarazo (EULAR 2019: recomendado). Si recibía antagonistas de la vitamina K, pasar a HBPM al confirmar el embarazo, idealmente antes de la semana 6. Posparto: retomar la anticoagulación a largo plazo con hematología. Rivaroxabán no se usa con triple positividad (EULAR 2019).';
+        manejo='AAS en dosis baja + HBPM en dosis terapéutica durante el embarazo (EULAR 2019: recomendado; enoxaparina 1 mg/kg cada 12 h). Si recibía antagonistas de la vitamina K, pasar a HBPM al confirmar el embarazo, idealmente antes de la semana 6. Posparto: retomar la anticoagulación a largo plazo con hematología. Rivaroxabán no se usa con triple positividad (EULAR 2019).';
       } else if(clinCrit){
         esc='SAF obstétrico'; cls='alto'; nivel='alto';
-        if(obs==='crit1') manejo='AAS en dosis baja + HBPM profiláctica durante el embarazo (EULAR 2019: recomendado) y valorar mantener la HBPM profiláctica 6 semanas posparto (EULAR 2019: debe considerarse).';
-        else manejo='Parto <34 sem por preeclampsia grave, eclampsia o insuficiencia placentaria: AAS en dosis baja sola o con HBPM profiláctica según el perfil de riesgo individual (EULAR 2019); valorar HBPM profiláctica 6 semanas posparto.';
+        if(obs==='crit1') manejo='AAS 100 mg/noche hasta la semana 36 + HBPM profiláctica desde la visualización del latido fetal hasta el parto, y HBPM profiláctica 42 días posparto (esquema de la Historia Clínica y de Emergencias CaVeSal®; EULAR 2019 recomienda AAS + HBPM en el embarazo y plantea la HBPM posparto como «debería considerarse»). Dosis: '+dosisTxt+'.';
+        else manejo='Parto <34 sem por preeclampsia grave, eclampsia o insuficiencia placentaria: AAS en dosis baja sola o con HBPM profiláctica según el perfil de riesgo individual (EULAR 2019); si se usa HBPM, mismo esquema por peso: '+dosisTxt+'. Posparto: valorar HBPM profiláctica 42 días.';
         manejo+=' No embarazada con SAF solo obstétrico: AAS en dosis baja tras valorar riesgo y beneficio (EULAR 2019).';
       } else if(obs==='otra'){
         esc='SAF obstétrico no criterio'; cls='moder';
@@ -7338,7 +7348,7 @@ function calcTromboSAF(){
       tit='Anticuerpos antifosfolípidos persistentes — '+esc;
       cu2='<div><b>Positivos:</b> '+pf.join(' + ')+' · '+perfilTxt+'.</div><div style="margin-top:4px"><b>Conducta:</b> '+manejo+'</div>';
       if(pre) cu2+='<div style="margin-top:4px"><b>Preconcepcional:</b> planificar con reumatología/hematología; ácido fólico 0,4–0,8 mg/día; no iniciar HBPM antes del embarazo, salvo anticoagulación previa por trombosis. Iniciar AAS + HBPM según el escenario con la prueba de embarazo positiva.</div>';
-      if(pos && (esc==='SAF obstétrico')) cu2+='<div style="margin-top:4px"><b>Puerperio:</b> valorar HBPM profiláctica 6 semanas posparto (EULAR 2019).</div>';
+      if(pos && (esc==='SAF obstétrico')) cu2+='<div style="margin-top:4px"><b>Puerperio:</b> AAS + HBPM profiláctica 42 días posparto (esquema de la Historia Clínica y de Emergencias; EULAR 2019: «debería considerarse»).</div>';
       res.push({nivel:nivel,hallazgo:tit,conducta:manejo,fuente:fuente,domain:'LABORATORIO'});
     }
     if(!(labCrit && persist && !noPers)) {
