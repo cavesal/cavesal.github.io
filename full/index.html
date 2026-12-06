@@ -1720,6 +1720,78 @@ document.addEventListener('DOMContentLoaded', function(){
       <label class="check-item" id="lbl_lb_uro"><input type="checkbox" id="lb_uro" onchange="toggleCheck('lbl_lb_uro',this)"><span>Urocultivo positivo</span></label>
     </div>
 
+    <p class="sub-title" id="ts_anchor">Trombofilia hereditaria y anticuerpos antifosfolípidos (SAF)</p>
+    <div class="note-box" style="margin-bottom:8px"><strong>Cargá los resultados que tengas:</strong> el panel clasifica la trombofilia hereditaria y el perfil antifosfolípido y propone la conducta por escenario. Los anticuerpos se interpretan solo si se repiten a las ≥12 semanas. <em>Algoritmo propio CaVeSal® · Basado en: ASH 2018 · ASH Latinoamérica 2023 · EULAR 2019 · ACR/EULAR 2023 · ISTH 2020 y 2025 · ALIFE2 2023.</em></div>
+    <div class="row2">
+      <div class="field"><label>Situación</label>
+        <select id="ts_sit" onchange="calcTromboSAF()"><option value="">—</option><option value="pre">Preconcepcional</option><option value="emb">Embarazada</option><option value="pos">Puerperio</option></select>
+      </div>
+      <div class="field"><label>Antecedente familiar de TVP/TEP (1.er grado)</label>
+        <select id="ts_fam" onchange="calcTromboSAF()"><option value="">No / se desconoce</option><option value="si">Sí</option></select>
+      </div>
+    </div>
+    <p class="sub-title" style="margin-top:6px">Trombofilia hereditaria</p>
+    <div class="row2">
+      <div class="field"><label>Factor V Leiden</label>
+        <select id="ts_fvl" onchange="calcTromboSAF()"><option value="">No estudiado</option><option value="neg">Negativo</option><option value="het">Heterocigota</option><option value="hom">Homocigota</option></select>
+      </div>
+      <div class="field"><label>Protrombina G20210A</label>
+        <select id="ts_pt" onchange="calcTromboSAF()"><option value="">No estudiado</option><option value="neg">Negativo</option><option value="het">Heterocigota</option><option value="hom">Homocigota</option></select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Proteína C</label>
+        <select id="ts_pc" onchange="calcTromboSAF()"><option value="">No estudiada</option><option value="norm">Normal</option><option value="def">Déficit confirmado</option></select>
+      </div>
+      <div class="field"><label>Antitrombina</label>
+        <select id="ts_at" onchange="calcTromboSAF()"><option value="">No estudiada</option><option value="norm">Normal</option><option value="def">Déficit confirmado</option></select>
+      </div>
+    </div>
+    <div class="field"><label>Proteína S</label>
+      <select id="ts_ps" onchange="calcTromboSAF()"><option value="">No estudiada</option><option value="norm">Normal</option><option value="func">Funcional baja, sin confirmar</option><option value="def">Déficit confirmado (antígeno libre/total bajo, repetido, fuera del embarazo y de estrógenos)</option></select>
+      <div class="hint">La proteína S funcional (coagulométrica) baja no es un déficit hasta confirmarla con el antígeno libre y total.</div>
+    </div>
+    <p class="sub-title" style="margin-top:10px">Anticuerpos antifosfolípidos — perfil convencional</p>
+    <div class="row2">
+      <div class="field"><label>Anticoagulante lúpico (dRVVT y aPTT-sensible/SCT)</label>
+        <select id="ts_la" onchange="calcTromboSAF()"><option value="">No estudiado</option><option value="neg">Negativo</option><option value="pos">Positivo (confirmado)</option></select>
+      </div>
+      <div class="field"><label>aCL IgG</label>
+        <select id="ts_acl_g" onchange="calcTromboSAF()"><option value="">No estudiado</option><option value="neg">Negativo</option><option value="bajo">Positivo bajo (&lt;40 U)</option><option value="mod">Moderado (40–79 U)</option><option value="alto">Alto (≥80 U)</option></select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>aCL IgM</label>
+        <select id="ts_acl_m" onchange="calcTromboSAF()"><option value="">No estudiado</option><option value="neg">Negativo</option><option value="bajo">Positivo bajo (&lt;40 U)</option><option value="mod">Moderado (40–79 U)</option><option value="alto">Alto (≥80 U)</option></select>
+      </div>
+      <div class="field"><label>Anti-β2GPI IgG</label>
+        <select id="ts_b2_g" onchange="calcTromboSAF()"><option value="">No estudiado</option><option value="neg">Negativo</option><option value="bajo">Positivo bajo (&lt;40 U)</option><option value="mod">Moderado (40–79 U)</option><option value="alto">Alto (≥80 U)</option></select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Anti-β2GPI IgM</label>
+        <select id="ts_b2_m" onchange="calcTromboSAF()"><option value="">No estudiado</option><option value="neg">Negativo</option><option value="bajo">Positivo bajo (&lt;40 U)</option><option value="mod">Moderado (40–79 U)</option><option value="alto">Alto (≥80 U)</option></select>
+      </div>
+      <div class="field"><label>Persistencia</label>
+        <select id="ts_pers" onchange="calcTromboSAF()"><option value="">Primera determinación</option><option value="pers">Persistente (repetido ≥12 sem)</option><option value="no">No persistente (se negativizó)</option></select>
+      </div>
+    </div>
+    <div class="hint" style="margin:-4px 0 8px">Cortes ELISA: moderado 40–79 y alto ≥80 unidades (ACR/EULAR 2023; ISTH 2025). Las unidades no son intercambiables entre kits.</div>
+    <div class="row2">
+      <div class="field"><label>Clínica obstétrica</label>
+        <select id="ts_obs" onchange="calcTromboSAF()"><option value="">Ninguna</option><option value="crit1">≥3 pérdidas &lt;10 sem consecutivas o pérdida fetal ≥10 sem</option><option value="crit2">Parto &lt;34 sem por preeclampsia grave, eclampsia o insuficiencia placentaria</option><option value="otra">Otra morbilidad (p. ej. 2 pérdidas &lt;10 sem) — no criterio</option></select>
+      </div>
+      <div class="field"><label>Trombosis</label>
+        <select id="ts_trom" onchange="calcTromboSAF()"><option value="">Ninguna</option><option value="ven">Venosa (TVP/TEP)</option><option value="art">Arterial o microvascular</option></select>
+      </div>
+    </div>
+    <div class="checks" style="margin-bottom:10px">
+      <label class="check-item" id="lbl_ts_ext"><input type="checkbox" id="ts_ext" onchange="toggleCheck('lbl_ts_ext',this);calcTromboSAF()"><span>Perfil ampliado positivo (aPS/PT, anti-β2GPI dominio 1, aCL IgA, anti-β2GPI IgA)</span></label>
+      <label class="check-item" id="lbl_ts_anticoag"><input type="checkbox" id="ts_anticoag" onchange="toggleCheck('lbl_ts_anticoag',this);calcTromboSAF()"><span>Anticoagulante lúpico tomado con anticoagulantes o heparina</span></label>
+      <label class="check-item" id="lbl_ts_refrac"><input type="checkbox" id="ts_refrac" onchange="toggleCheck('lbl_ts_refrac',this);calcTromboSAF()"><span>Complicaciones recurrentes pese a AAS + HBPM profiláctica</span></label>
+    </div>
+    <div id="ts_result" style="display:none;margin-bottom:6px"></div>
+
     <p class="sub-title">Metabolismo de glucosa</p>
     <div class="note-box"><strong>Criterios IADPSG/OMS 2013 (SOG 75g):</strong> Ayunas ≥92 · 1h ≥180 · 2h ≥153 mg/dL — cualquier valor = DG (vigentes en ADA 2026 y en la norma MSPBS). Realizar <strong>sem 24–28</strong> (o precoz si factores de riesgo). HbA1c ≥6.5% = DM en embarazo.<br><strong>Antes de las 15 semanas:</strong> ayunas 92–125 = DG para MSPBS/IADPSG/OMS 2013; la ADA 2026 solo considera de alto riesgo 110–125 (o HbA1c 5,9–6,4%) y repite la evaluación a las 24–28 sem si 92–109 (TOBOGM). A criterio del médico.<br><strong>MSPBS:</strong> 2h 140–152 = alto riesgo de desarrollar diabetes.</div>
     <div class="row3">
@@ -5130,7 +5202,7 @@ function calcular(){
   if(chk('p_hepc')) add('ANTECEDENTE PERSONAL','alto','Hepatitis C (anti-VHC positiva)','No hay antivirales seguros en embarazo (DAA contraindicados). Transmisión vertical ~5%. Evitar monitoreo invasivo. Lactancia permitida si sin grietas. Testear RN a los 18 meses.','ACOG / EASL');
   if(chk('p_hta')) add('ANTECEDENTE PERSONAL','alto','HTA crónica','AAS ~150 mg cada noche desde 11–14+6 sem hasta 36 sem, el parto o el diagnóstico de PE (FIGO 2019, pauta preferida por CaVeSal). Alternativa: 81 mg/día desde 12–28 sem (idealmente antes de 16) hasta el parto (ACOG PB 222, 2020). Monitoreo domiciliario. Ajuste antihipertensivo (labetalol, nifedipino, metildopa). Descartar PE sobreagregada.','FIGO 2019 / ISH / ACOG');
   if(chk('p_dm')) add('ANTECEDENTE PERSONAL','alto','Diabetes pregestacional','HbA1c <6.5% objetivo. Autocontrol estricto (ayunas <95 mg/dL, 2h <120). ECO morfológica + ecocardiografía. Biometría mensual.','ADA / ACOG');
-  if(chk('p_trombo')) add('ANTECEDENTE PERSONAL','alto','Trombofilia hereditaria','HBPM profiláctica según genotipo y riesgo (inicio en 1T, continuar hasta 6 sem postparto). Medias de compresión elástica. Evitar inmovilización prolongada. Hematología.','ACOG / RCOG / ASH');
+  if(chk('p_trombo')) add('ANTECEDENTE PERSONAL','alto','Trombofilia hereditaria','La profilaxis depende del genotipo y del antecedente de TVP/TEP: cargá los resultados en el panel «Trombofilia hereditaria y anticuerpos antifosfolípidos» de Laboratorio. Riesgo bajo (FVL o protrombina heterocigota, déficit de proteína C o S) sin TVP previa: sin HBPM de rutina (ASH 2018); riesgo alto (combinada, homocigosis, antitrombina): HBPM profiláctica sugerida anteparto y hasta 6 sem posparto. Medias de compresión elástica. Evitar inmovilización prolongada. Hematología.','ASH 2018 / ASH Latinoamérica 2023');
   if(chk('p_saf')) add('ANTECEDENTE PERSONAL','alto','Síndrome antifosfolípido (SAF)','SAF obstétrico sin trombosis previa (≥3 abortos antes de la sem 10 o pérdida fetal desde la sem 10): AAS + heparina en dosis profiláctica durante el embarazo y 6 sem posparto. Parto antes de la sem 34 por PE grave/eclampsia o insuficiencia placentaria: AAS sola o con heparina profiláctica según el perfil de riesgo. SAF trombótico: AAS + heparina en dosis terapéutica; si recibe antagonistas de la vitamina K, pasar a heparina al confirmar el embarazo (idealmente antes de la sem 6). Complicaciones recurrentes pese al tratamiento: considerar heparina en dosis terapéutica, hidroxicloroquina o prednisolona en dosis baja en el 1T. Vigilar RCIU, PE y pérdida gestacional. Dosis de AAS: CaVeSal usa ~150 mg cada noche (FIGO 2019); EULAR 2019 indica 75–100 mg/día. Reumatología.','EULAR 2019 (Tektonidou) / FIGO 2019');
   if(chk('p_tvp')) add('ANTECEDENTE PERSONAL','alto','TVP previa','HBPM profiláctica o terapéutica todo el embarazo según riesgo. Estudio de trombofilia si no realizado. Medias de compresión. Hematología.','ACOG / RCOG');
   if(chk('p_tep')) add('ANTECEDENTE PERSONAL','alto','TEP previo','HBPM terapéutica obligatoria. Mayor riesgo de recurrencia en embarazo. Hematología + obstetricia. Plan de parto con anticoagulación.','ACOG / RCOG');
@@ -7120,6 +7192,170 @@ function calcACM(){
     +'<div style="font-size:.65rem;color:var(--slate)">Algoritmo propio CaVeSal® · Basado en: Mari G et al. NEJM 2000;342:9-14 · cortes 1.29 y 1.50 MoM</div>';
   result.innerHTML=html;
   result.style.display='block';
+}
+
+// ════ TROMBOFILIA HEREDITARIA + ANTICUERPOS ANTIFOSFOLÍPIDOS (Lote 32) ════
+// Algoritmo propio CaVeSal® · Basado en: ASH 2018 (Bates, Blood Adv 2018;2:3317) · ASH Latinoamérica 2023 (Neumann, Blood Adv 2023;7:3005)
+// · EULAR 2019 (Tektonidou, Ann Rheum Dis 2019;78:1296) · ACR/EULAR 2023 (Barbhaiya, Arthritis Rheumatol 2023;75:1687)
+// · ISTH 2020 (Devreese, J Thromb Haemost 2020;18:2828) y 2025 (Devreese, J Thromb Haemost 2025;23:731) · ALIFE2 (Quenby, Lancet 2023;402:54).
+// Se dispara por valores de laboratorio, no por el antecedente declarado.
+function calcTromboSAF(){
+  var out=document.getElementById('ts_result'); if(!out) return;
+  var g=function(id){var e=document.getElementById(id);return e?e.value:'';};
+  var c=function(id){var e=document.getElementById(id);return !!(e&&e.checked);};
+  var sit=g('ts_sit'), fam=(g('ts_fam')==='si');
+  var fvl=g('ts_fvl'), pt=g('ts_pt'), pc=g('ts_pc'), at=g('ts_at'), ps=g('ts_ps');
+  var la=g('ts_la'), aclG=g('ts_acl_g'), aclM=g('ts_acl_m'), b2G=g('ts_b2_g'), b2M=g('ts_b2_m');
+  var pers=g('ts_pers'), obs=g('ts_obs'), trom=g('ts_trom');
+  var ext=c('ts_ext'), anticoag=c('ts_anticoag'), refrac=c('ts_refrac');
+  var tvpPrev=c('p_tvp')||c('p_tep');
+  var anyH=!!(fvl||pt||pc||at||ps), anyA=!!(la||aclG||aclM||b2G||b2M);
+  if(!anyH && !anyA){ out.innerHTML=''; out.style.display='none'; _cavesalSetModuleResult('trombo_saf',[]); return; }
+  var emb=(sit==='emb'), pre=(sit==='pre'), pos=(sit==='pos');
+  var res=[], h='';
+  var box=function(cls,titulo,cuerpo){
+    return '<div class="alerta-box '+cls+'" style="margin-bottom:8px"><div style="font-size:.82rem;font-weight:800;margin-bottom:4px">'+titulo+'</div><div style="font-size:.74rem;line-height:1.5">'+cuerpo+'</div></div>';
+  };
+  var HBPM='HBPM profiláctica (p. ej. enoxaparina 40 mg/24 h; ajustar por peso y función renal)';
+
+  // ── 1. TROMBOFILIA HEREDITARIA ──
+  if(anyH){
+    var fvlP=(fvl==='het'||fvl==='hom'), ptP=(pt==='het'||pt==='hom');
+    var nom=[];
+    if(fvl==='het') nom.push('factor V Leiden heterocigota'); if(fvl==='hom') nom.push('factor V Leiden homocigota');
+    if(pt==='het') nom.push('protrombina G20210A heterocigota'); if(pt==='hom') nom.push('protrombina G20210A homocigota');
+    if(pc==='def') nom.push('déficit de proteína C'); if(at==='def') nom.push('déficit de antitrombina'); if(ps==='def') nom.push('déficit de proteína S');
+    var nDef=(fvlP?1:0)+(ptP?1:0)+(pc==='def'?1:0)+(at==='def'?1:0)+(ps==='def'?1:0);
+    var combinada=nDef>=2;
+    var alto=(at==='def')||fvl==='hom'||pt==='hom'||combinada;
+    var bajoR=(!alto)&&nDef>=1;
+    var psSosp=(ps==='func');
+    var ante='', post='', otras='';
+    if(nDef===0){
+      var cu=psSosp?'':'Sin trombofilia hereditaria con los datos cargados. Un estudio normal no excluye otras causas de riesgo trombótico; la conducta la deciden los factores clínicos.';
+      if(cu) h+=box('ok','Trombofilia hereditaria: sin alteraciones',cu);
+    } else if(tvpPrev){
+      h+=box('alto','Trombofilia hereditaria con TVP/TEP previa — '+nom.join(' + '),
+        'El antecedente de TVP/TEP define la conducta: ASH 2018 recomienda profilaxis anteparto si fue no provocada o hormonal (fuerte, certeza baja), sugiere no hacerla si fue provocada por un factor transitorio no hormonal ya resuelto, y recomienda profilaxis posparto (fuerte, certeza baja). Ver la tarjeta «TVP previa». Hematología.');
+      res.push({nivel:'alto',hallazgo:'Trombofilia hereditaria con TVP/TEP previa ('+nom.join(' + ')+')',conducta:'La TVP/TEP previa define la profilaxis: anteparto recomendada si fue no provocada o hormonal; posparto recomendada. Hematología.',fuente:'ASH 2018 (Bates)',domain:'LABORATORIO'});
+    } else {
+      if(alto){
+        if(combinada||fvl==='hom'){
+          ante=HBPM+': sugerida (ASH 2018, condicional, certeza muy baja).';
+          post=HBPM+' hasta 6 semanas: sugerida (ASH 2018, condicional, certeza muy baja).';
+        } else if(at==='def'){
+          ante=fam?HBPM+': sugerida con antecedente familiar de TVP/TEP (ASH 2018, condicional, muy baja).':'Sin antecedente familiar: ASH 2018 sugiere no indicar profilaxis anteparto de rutina; individualizar con hematología.';
+          post=fam?HBPM+' hasta 6 semanas: recomendada (ASH 2018, fuerte, certeza moderada).':'Sin antecedente familiar: ASH 2018 sugiere no indicar profilaxis posparto de rutina; individualizar con hematología.';
+        } else {
+          ante=fam?'Individualizar con hematología.':'Sin antecedente familiar: ASH 2018 sugiere no indicar profilaxis anteparto de rutina.';
+          post=HBPM+' hasta 6 semanas: sugerida (ASH 2018, condicional, certeza muy baja).';
+        }
+      } else {
+        ante='Sin profilaxis anteparto de rutina (ASH 2018, condicional, certeza muy baja).';
+        if(ptP||fvlP){
+          post=fam?'ASH 2018: sin profilaxis posparto de rutina. ASH Latinoamérica 2023: sugiere profilaxis posparto con antecedente familiar (condicional, certeza muy baja). Decidir con hematología según el resto de los factores de riesgo.':'Sin profilaxis posparto de rutina si no hay otros factores de riesgo (ASH 2018; ASH Latinoamérica 2023 lo admite en FVL o protrombina heterocigota sin antecedente familiar).';
+        } else {
+          post=fam?HBPM+' hasta 6 semanas: sugerida con antecedente familiar de TVP/TEP (ASH 2018, condicional, certeza muy baja).':'Sin antecedente familiar: sin profilaxis posparto de rutina (ASH 2018).';
+        }
+      }
+      var comun='Medias de compresión, hidratación y movilización precoz; revisar otros factores de riesgo (cesárea, obesidad, preeclampsia, hospitalización, tabaquismo), que pueden justificar profilaxis por sí solos.';
+      var cuerpo='<div><b>Clasificación:</b> '+(alto?'trombofilia de alto riesgo':'trombofilia de bajo riesgo')+' ('+nom.join(' + ')+')'+(fam?' · antecedente familiar de TVP/TEP':'')+'.</div>';
+      if(!pos) cuerpo+='<div style="margin-top:4px"><b>Anteparto:</b> '+ante+'</div>';
+      cuerpo+='<div style="margin-top:4px"><b>Posparto:</b> '+post+'</div>';
+      if(pre) cuerpo+='<div style="margin-top:4px"><b>Preconcepcional:</b> no se indica AAS ni HBPM de forma automática antes del embarazo. Ácido fólico 0,4–0,8 mg/día (dosis alta solo con sus indicaciones). Planificar con hematología la profilaxis del embarazo y del puerperio según lo indicado arriba.</div>';
+      cuerpo+='<div style="margin-top:4px">'+comun+'</div>';
+      var rpl=((val('abortos')||0)>=2||obs==='crit1');
+      if(rpl) cuerpo+='<div style="margin-top:4px"><b>Pérdida gestacional recurrente con trombofilia hereditaria:</b> en ALIFE2 la HBPM no aumentó los nacidos vivos (72 % vs 71 %, OR 1,08; IC 95 % 0,65–1,78); no indicarla solo por esa razón.</div>';
+      h+=box(alto?'alto':'moder','Trombofilia hereditaria — '+(alto?'alto riesgo':'bajo riesgo'),cuerpo);
+      res.push({nivel:alto?'alto':'moderado',hallazgo:'Trombofilia hereditaria de '+(alto?'alto':'bajo')+' riesgo ('+nom.join(' + ')+')',conducta:(pos?'':'Anteparto: '+ante+' ')+'Posparto: '+post+' '+comun,fuente:'ASH 2018 (Bates) / ASH Latinoamérica 2023 (Neumann)',domain:'LABORATORIO'});
+    }
+    if(psSosp){
+      h+=box('moder','Proteína S funcional baja: no confirma déficit',
+        'La actividad de proteína S por coagulometría tiene baja especificidad y se reduce en el embarazo, con estrógenos o anticoagulantes. Confirmar con el antígeno de proteína S libre (y total), repetido y fuera del embarazo y de los estrógenos, antes de rotularla como déficit. Mientras tanto, manejar según el resto del perfil.');
+      res.push({nivel:'moderado',hallazgo:'Proteína S funcional baja sin confirmar',conducta:'No clasificar como déficit: confirmar con proteína S libre y total antigénica, repetida, fuera del embarazo y de estrógenos.',fuente:'Moore 2024 / Linnemann 2019',domain:'LABORATORIO'});
+    }
+    if(ps==='def' && (emb||pos)) h+=box('moder','Proteína S durante el embarazo','La proteína S desciende de forma fisiológica en el embarazo y el puerperio. Un «déficit» documentado en ese período se interpreta con hematología y conviene reconfirmarlo fuera de él.');
+  }
+
+  // ── 2. ANTICUERPOS ANTIFOSFOLÍPIDOS ──
+  if(anyA){
+    var P=function(v){return v==='mod'||v==='alto';};
+    var laP=(la==='pos'), aclP=P(aclG)||P(aclM), b2P=P(b2G)||P(b2M);
+    var anyBajo=(aclG==='bajo'||aclM==='bajo'||b2G==='bajo'||b2M==='bajo');
+    var altoTit=(aclG==='alto'||aclM==='alto'||b2G==='alto'||b2M==='alto');
+    var nFam=(laP?1:0)+(aclP?1:0)+(b2P?1:0);
+    var labCrit=laP||aclP||b2P;
+    var persist=(pers==='pers'), noPers=(pers==='no');
+    var perfilAlto=laP||nFam>=2||(altoTit&&persist);
+    var clinTrom=(trom==='ven'||trom==='art'||tvpPrev);
+    var clinCrit=(obs==='crit1'||obs==='crit2');
+    var pf=[]; if(laP) pf.push('anticoagulante lúpico'); if(aclP) pf.push('anticardiolipinas'); if(b2P) pf.push('anti-β2GPI');
+    var soloIgM=(!laP)&&!(P(aclG)||P(b2G))&&(P(aclM)||P(b2M));
+    var perfilTxt=labCrit?(perfilAlto?'perfil de alto riesgo (EULAR 2019: LA, doble o triple positividad o títulos altos persistentes)':'perfil de bajo riesgo (EULAR 2019: aCL o anti-β2GPI aislados a títulos bajos-medios)'):'';
+    var nota='';
+    if(soloIgM) nota+='<div style="margin-top:4px">IgM aislado: el valor clínico del IgM es debatido (ISTH 2025).</div>';
+    if(anticoag) nota+='<div style="margin-top:4px">El anticoagulante lúpico tomado con anticoagulantes o heparina puede dar resultados falsos; interpretar con cautela y repetir con las precauciones preanalíticas de ISTH 2020.</div>';
+    if(ext) nota+='<div style="margin-top:4px">Los anticuerpos ampliados (no criterio) son informativos: no cambian el escenario ni la conducta. Con clínica compatible y perfil convencional negativo, derivar a reumatología/hematología (ISTH 2025 distingue clasificación de diagnóstico clínico).</div>';
+    var tit='', cls='moder', cu2='', nivel='moderado', fuente='EULAR 2019 (Tektonidou) / ACR-EULAR 2023 / ISTH 2025';
+    if(!labCrit && !anyBajo){
+      tit='Perfil antifosfolípido convencional negativo'; cls='ok'; nivel='bajo';
+      cu2='Sin positividad en los estudios cargados.';
+      if(clinTrom||clinCrit||obs==='otra') {cls='moder'; nivel='moderado'; cu2+=' Con clínica compatible: repetir el anticoagulante lúpico sin anticoagulantes (ISTH 2020) y valorar derivar a reumatología/hematología; el perfil ampliado es informativo.';}
+    } else if(noPers){
+      tit='Anticuerpos antifosfolípidos positivos no persistentes'; cls='ok'; nivel='bajo';
+      cu2='Se negativizaron al repetirlos: no cumplen el criterio de laboratorio y no hay diagnóstico de SAF. Repetir solo si aparece clínica.';
+    } else if(!persist){
+      tit='Anticuerpos antifosfolípidos positivos — pendientes de confirmar';
+      cu2='Una sola determinación no hace diagnóstico: repetir a las ≥12 semanas (nunca antes) y con el mismo método. '+(labCrit?'Perfil provisional: '+perfilTxt+'.':'Título bajo (<40 U): no alcanza el umbral moderado.');
+      if(emb && labCrit && (clinTrom||clinCrit)) cu2+=' Sugerencia CaVeSal®: en un embarazo en curso con antecedente compatible no se espera la confirmación para decidir el tratamiento; consultar a reumatología/hematología y aplicar el escenario correspondiente de forma provisional.';
+    } else if(!labCrit){
+      tit='Positividad persistente de título bajo (<40 U)'; 
+      cu2='No alcanza el umbral moderado de ACR/EULAR 2023 ni de ISTH 2025. Individualizar con reumatología según la clínica; sin heparina sistemática.';
+    } else {
+      var esc='', manejo='';
+      if(clinTrom){
+        esc='SAF trombótico'; cls='alto'; nivel='alto';
+        manejo='AAS en dosis baja + HBPM en dosis terapéutica durante el embarazo (EULAR 2019: recomendado). Si recibía antagonistas de la vitamina K, pasar a HBPM al confirmar el embarazo, idealmente antes de la semana 6. Posparto: retomar la anticoagulación a largo plazo con hematología. Rivaroxabán no se usa con triple positividad (EULAR 2019).';
+      } else if(clinCrit){
+        esc='SAF obstétrico'; cls='alto'; nivel='alto';
+        if(obs==='crit1') manejo='AAS en dosis baja + HBPM profiláctica durante el embarazo (EULAR 2019: recomendado) y valorar mantener la HBPM profiláctica 6 semanas posparto (EULAR 2019: debe considerarse).';
+        else manejo='Parto <34 sem por preeclampsia grave, eclampsia o insuficiencia placentaria: AAS en dosis baja sola o con HBPM profiláctica según el perfil de riesgo individual (EULAR 2019); valorar HBPM profiláctica 6 semanas posparto.';
+        manejo+=' No embarazada con SAF solo obstétrico: AAS en dosis baja tras valorar riesgo y beneficio (EULAR 2019).';
+      } else if(obs==='otra'){
+        esc='SAF obstétrico no criterio'; cls='moder';
+        manejo='AAS en dosis baja sola o con HBPM profiláctica «podría considerarse» (EULAR 2019, nivel de evidencia 4, grado D). Reumatología.';
+      } else if(perfilAlto){
+        esc='Portadora asintomática de alto riesgo'; cls='moder';
+        manejo='Sin trombosis ni morbilidad obstétrica previas: considerar AAS en dosis baja 75–100 mg/día (EULAR 2019, nivel de evidencia 5, grado D). No se indica heparina por el perfil solo.';
+      } else {
+        esc='Portadora asintomática de bajo riesgo'; cls='moder';
+        manejo='Sin heparina. EULAR 2019 no tiene recomendación de embarazo para el perfil de bajo riesgo: AAS solo si corresponde por riesgo de preeclampsia, como en el resto de las gestantes; seguimiento con reumatología.';
+      }
+      if(esc==='SAF trombótico'||esc==='SAF obstétrico'){
+        if(refrac) manejo+=' <b>Complicaciones recurrentes pese a AAS + HBPM profiláctica:</b> considerar HBPM a dosis terapéutica, hidroxicloroquina o prednisolona en dosis baja en el 1T (EULAR 2019, «puede considerarse»; evidencia limitada).';
+      }
+      manejo+=' Dosis de AAS: EULAR 2019 indica 75–100 mg/día; la Calculadora usa ~150 mg cada noche cuando el objetivo es prevenir preeclampsia (FIGO 2019).';
+      tit='Anticuerpos antifosfolípidos persistentes — '+esc;
+      cu2='<div><b>Positivos:</b> '+pf.join(' + ')+' · '+perfilTxt+'.</div><div style="margin-top:4px"><b>Conducta:</b> '+manejo+'</div>';
+      if(pre) cu2+='<div style="margin-top:4px"><b>Preconcepcional:</b> planificar con reumatología/hematología; ácido fólico 0,4–0,8 mg/día; no iniciar HBPM antes del embarazo, salvo anticoagulación previa por trombosis. Iniciar AAS + HBPM según el escenario con la prueba de embarazo positiva.</div>';
+      if(pos && (esc==='SAF obstétrico')) cu2+='<div style="margin-top:4px"><b>Puerperio:</b> valorar HBPM profiláctica 6 semanas posparto (EULAR 2019).</div>';
+      res.push({nivel:nivel,hallazgo:tit,conducta:manejo,fuente:fuente,domain:'LABORATORIO'});
+    }
+    if(!(labCrit && persist && !noPers)) {
+      res.push({nivel:nivel,hallazgo:tit,conducta:cu2.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(),fuente:fuente,domain:'LABORATORIO'});
+    }
+    h+=box(cls,tit,cu2+nota);
+  }
+
+  // ── 3. Otras guías y referencias ──
+  h+='<details style="margin-top:6px"><summary style="cursor:pointer;font-size:.74rem;font-weight:700;color:var(--navy)">📚 Otras guías y fuentes del panel</summary><div style="font-size:.7rem;line-height:1.55;color:var(--slate);margin-top:6px">'
+    +'<div><b>ASH 2018</b> (trombofilia sin TVP previa): bajo riesgo = sin profilaxis anteparto; posparto solo con déficit de proteína C o S y antecedente familiar; alto riesgo (combinada, homocigosis, antitrombina): profilaxis sugerida (condicional, certeza muy baja); única recomendación fuerte: antitrombina con antecedente familiar, profilaxis posparto.</div>'
+    +'<div style="margin-top:3px"><b>ASH Latinoamérica 2023</b> (adaptación): anteparto sin cambios; posparto, sugiere profilaxis en trombofilia hereditaria sin TVP personal (condicional, certeza muy baja), con matices por subgrupo.</div>'
+    +'<div style="margin-top:3px"><b>EULAR 2019</b>: perfil de alto riesgo = anticoagulante lúpico, doble o triple positividad o títulos altos persistentes (en ≥2 ocasiones, ≥12 semanas). <b>ACR/EULAR 2023</b> y <b>ISTH 2025</b>: criterios de clasificación (no diagnósticos); ELISA moderado 40–79 y alto ≥80 unidades.</div>'
+    +'<div style="margin-top:3px"><b>ALIFE2 (Lancet 2023)</b>: sin beneficio de la HBPM en pérdida recurrente con trombofilia hereditaria.</div>'
+    +'<div style="margin-top:3px">Detalle y bibliografía: guía de la Calculadora → Laboratorio.</div></div></details>';
+  out.innerHTML=h; out.style.display='block';
+  _cavesalSetModuleResult('trombo_saf',res);
 }
 
 // ════ DOPPLER PERCENTILES (AU, ACM, DV, ICP) ════
@@ -9480,6 +9716,15 @@ function limpiarFormulario(){
   });
   var lbl_lb=['lbl_lb_prot','lbl_lb_uro'];
   lbl_lb.forEach(function(id){var el=document.getElementById(id);if(el)el.classList.remove('checked');});
+  // ═══ Reset Trombofilia hereditaria / SAF (Lote 32) ═══
+  ['ts_sit','ts_fam','ts_fvl','ts_pt','ts_pc','ts_at','ts_ps','ts_la','ts_acl_g','ts_acl_m','ts_b2_g','ts_b2_m','ts_pers','ts_obs','ts_trom'].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.value='';
+  });
+  ['ts_ext','ts_anticoag','ts_refrac'].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.checked=false;
+    var lb=document.getElementById('lbl_'+id);if(lb)lb.classList.remove('checked');
+  });
+  var _tsr=document.getElementById('ts_result');if(_tsr){_tsr.innerHTML='';_tsr.style.display='none';}
   // ═══ Reset NT marcadores 1T ═══
   ['nt_nasal','nt_dv','nt_tricusp'].forEach(function(id){
     var el=document.getElementById(id);if(el)el.value='';
