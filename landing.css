@@ -432,3 +432,11 @@ footer .col a:hover{color:var(--teal-l)}
 .tina-langs button:focus-visible{outline:3px solid var(--teal-l);outline-offset:2px}
 .tina-vid video::cue{font-size:1em;line-height:1.3;background:rgba(13,27,45,.75)}
 .tina-mini video::cue{font-size:1.25em}
+/* Videos de CaVeSal IA (Lote 39) */
+.tina-grid.tina-solo{grid-template-columns:minmax(0,300px)}
+.row-media .tina-card.tina-pro{max-width:240px;margin:18px auto 0}
+.row-media .tina-pro-ia{margin:8px auto 0;text-align:center}
+.tina-pro .tina-langs button{border-color:rgba(14,165,183,.4);color:var(--teal-d)}
+.tina-pro .tina-langs button[aria-pressed="true"]{background:var(--teal-d);color:#fff;border-color:var(--teal-d)}
+.tina-pro .tina-vid .hv-snd:hover{background:rgba(14,165,183,.9)}
+@media(max-width:600px){.tina-grid.tina-solo{grid-template-columns:minmax(0,260px)}}
