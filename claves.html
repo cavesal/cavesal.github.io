@@ -132,7 +132,23 @@
         <option value="combo_calc_hc_gyn">Super Combo (Calculadora + HC + GYN)</option>
         <option value="combo_calc_emerg_gyn">Super Combo (Calculadora + Emergencias + GYN)</option>
         <option value="combo_hc_emerg_gyn">Super Combo (HC + Emergencias + GYN)</option>
-        <option value="mega_combo">Mega Combo (las 4 apps)</option>
+        <option value="mega_combo">Mega Combo (Calculadora + HC + Emergencias + GYN)</option>
+        <option value="neonatal">CaVeSal® Neonatal</option>
+        <option value="combo_calc_neo">Combo (Calculadora + Neonatal)</option>
+        <option value="combo_hc_neo">Combo (HC + Neonatal)</option>
+        <option value="combo_emerg_neo">Combo (Emergencias + Neonatal)</option>
+        <option value="combo_gyn_neo">Combo (GYN + Neonatal)</option>
+        <option value="combo_calc_hc_neo">Super Combo (Calculadora + HC + Neonatal)</option>
+        <option value="combo_calc_emerg_neo">Super Combo (Calculadora + Emergencias + Neonatal)</option>
+        <option value="combo_calc_gyn_neo">Super Combo (Calculadora + GYN + Neonatal)</option>
+        <option value="combo_hc_emerg_neo">Super Combo (HC + Emergencias + Neonatal)</option>
+        <option value="combo_hc_gyn_neo">Super Combo (HC + GYN + Neonatal)</option>
+        <option value="combo_emerg_gyn_neo">Super Combo (Emergencias + GYN + Neonatal)</option>
+        <option value="mega_calc_hc_emerg_neo">Mega Combo (Calculadora + HC + Emergencias + Neonatal)</option>
+        <option value="mega_calc_hc_gyn_neo">Mega Combo (Calculadora + HC + GYN + Neonatal)</option>
+        <option value="mega_calc_emerg_gyn_neo">Mega Combo (Calculadora + Emergencias + GYN + Neonatal)</option>
+        <option value="mega_hc_emerg_gyn_neo">Mega Combo (HC + Emergencias + GYN + Neonatal)</option>
+        <option value="hiper_combo">Hiper Combo (las 5 apps)</option>
       </select>
       <label for="gs_email">Email del destinatario (opcional)</label>
       <input type="email" id="gs_email" placeholder="paciente@email.com">
@@ -256,7 +272,23 @@ function nombreProducto(p){
   if(p === 'combo_hc_emergencia') return 'Combo (Emergencias + HC)';
   if(p === 'combo_total') return 'Super Combo (Calculadora + HC + Emergencias)';
   if(p === 'gyn') return 'CaVeSal® GYN';
-  if(p === 'mega_combo') return 'Mega Combo (las 4 apps)';
+  if(p === 'mega_combo') return 'Mega Combo (Calculadora + HC + Emergencias + GYN)';
+  if(p === 'neonatal') return 'CaVeSal® Neonatal';
+  if(p === 'combo_calc_neo') return 'Combo (Calculadora + Neonatal)';
+  if(p === 'combo_hc_neo') return 'Combo (HC + Neonatal)';
+  if(p === 'combo_emerg_neo') return 'Combo (Emergencias + Neonatal)';
+  if(p === 'combo_gyn_neo') return 'Combo (GYN + Neonatal)';
+  if(p === 'combo_calc_hc_neo') return 'Super Combo (Calculadora + HC + Neonatal)';
+  if(p === 'combo_calc_emerg_neo') return 'Super Combo (Calculadora + Emergencias + Neonatal)';
+  if(p === 'combo_calc_gyn_neo') return 'Super Combo (Calculadora + GYN + Neonatal)';
+  if(p === 'combo_hc_emerg_neo') return 'Super Combo (HC + Emergencias + Neonatal)';
+  if(p === 'combo_hc_gyn_neo') return 'Super Combo (HC + GYN + Neonatal)';
+  if(p === 'combo_emerg_gyn_neo') return 'Super Combo (Emergencias + GYN + Neonatal)';
+  if(p === 'mega_calc_hc_emerg_neo') return 'Mega Combo (Calculadora + HC + Emergencias + Neonatal)';
+  if(p === 'mega_calc_hc_gyn_neo') return 'Mega Combo (Calculadora + HC + GYN + Neonatal)';
+  if(p === 'mega_calc_emerg_gyn_neo') return 'Mega Combo (Calculadora + Emergencias + GYN + Neonatal)';
+  if(p === 'mega_hc_emerg_gyn_neo') return 'Mega Combo (HC + Emergencias + GYN + Neonatal)';
+  if(p === 'hiper_combo') return 'Hiper Combo (las 5 apps)';
   if(p === 'combo_calc_gyn') return 'Combo (Calculadora + GYN)';
   if(p === 'combo_hc_gyn') return 'Combo (HC + GYN)';
   if(p === 'combo_emerg_gyn') return 'Combo (Emergencias + GYN)';
