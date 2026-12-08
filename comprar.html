@@ -83,6 +83,23 @@
       <option value="combo_calc_emerg_gyn">Super Combo (Calculadora + Emergencias + GYN) — USD 39.90</option>
       <option value="combo_hc_emerg_gyn">Super Combo (Historia Clínica + Emergencias + GYN) — USD 39.90</option>
       <option value="mega_combo">Mega Combo (Calculadora + Historia Clínica + Emergencias + GYN) — USD 49.90</option>
+      <!-- NUEVO (2026-12-08) — CaVeSal Neonatal y sus combinaciones (Hiper Combo = 5 apps) -->
+      <option value="neonatal">CaVeSal® Neonatal — USD 19.90</option>
+      <option value="combo_calc_neo">Combo (Calculadora + Neonatal) — USD 29.90</option>
+      <option value="combo_hc_neo">Combo (Historia Clínica + Neonatal) — USD 29.90</option>
+      <option value="combo_emerg_neo">Combo (Emergencias + Neonatal) — USD 29.90</option>
+      <option value="combo_gyn_neo">Combo (GYN + Neonatal) — USD 29.90</option>
+      <option value="combo_calc_hc_neo">Super Combo (Calculadora + Historia Clínica + Neonatal) — USD 39.90</option>
+      <option value="combo_calc_emerg_neo">Super Combo (Calculadora + Emergencias + Neonatal) — USD 39.90</option>
+      <option value="combo_calc_gyn_neo">Super Combo (Calculadora + GYN + Neonatal) — USD 39.90</option>
+      <option value="combo_hc_emerg_neo">Super Combo (Historia Clínica + Emergencias + Neonatal) — USD 39.90</option>
+      <option value="combo_hc_gyn_neo">Super Combo (Historia Clínica + GYN + Neonatal) — USD 39.90</option>
+      <option value="combo_emerg_gyn_neo">Super Combo (Emergencias + GYN + Neonatal) — USD 39.90</option>
+      <option value="mega_calc_hc_emerg_neo">Mega Combo (Calculadora + Historia Clínica + Emergencias + Neonatal) — USD 49.90</option>
+      <option value="mega_calc_hc_gyn_neo">Mega Combo (Calculadora + Historia Clínica + GYN + Neonatal) — USD 49.90</option>
+      <option value="mega_calc_emerg_gyn_neo">Mega Combo (Calculadora + Emergencias + GYN + Neonatal) — USD 49.90</option>
+      <option value="mega_hc_emerg_gyn_neo">Mega Combo (Historia Clínica + Emergencias + GYN + Neonatal) — USD 49.90</option>
+      <option value="hiper_combo">Hiper Combo (Calculadora + Historia Clínica + Emergencias + GYN + Neonatal) — USD 59.90</option>
       <option value="ia_pro">CaVeSal® IA — Plan Pro (12 meses) — USD 34.90</option>
       <option value="ia_premium">CaVeSal® IA — Plan Premium (12 meses) — USD 59.90</option>
       <option value="ia_premium_plus">CaVeSal® IA — Plan Premium Plus (12 meses) — USD 99.90</option>
@@ -221,7 +238,7 @@ function mostrarRetomar(){
   mostrarPaso('Retomar');
 }
 
-// Preselecciona el producto según ?producto=calculadora|hc|combo|emergencia|combo_calc_emergencia|combo_hc_emergencia|combo_total|gyn|mega_combo|combo_calc_gyn|combo_hc_gyn|combo_emerg_gyn|combo_calc_hc_gyn|combo_calc_emerg_gyn|combo_hc_emerg_gyn|ia_pro|ia_premium|ia_premium_plus|ia_recarga en la URL
+// Preselecciona el producto según ?producto=calculadora|hc|combo|emergencia|combo_calc_emergencia|combo_hc_emergencia|combo_total|gyn|mega_combo|combo_calc_gyn|combo_hc_gyn|combo_emerg_gyn|combo_calc_hc_gyn|combo_calc_emerg_gyn|combo_hc_emerg_gyn|neonatal|combo_calc_neo|combo_hc_neo|combo_emerg_neo|combo_gyn_neo|combo_calc_hc_neo|combo_calc_emerg_neo|combo_calc_gyn_neo|combo_hc_emerg_neo|combo_hc_gyn_neo|combo_emerg_gyn_neo|mega_calc_hc_emerg_neo|mega_calc_hc_gyn_neo|mega_calc_emerg_gyn_neo|mega_hc_emerg_gyn_neo|hiper_combo|ia_pro|ia_premium|ia_premium_plus|ia_recarga en la URL
 (function(){
   const params = new URLSearchParams(window.location.search);
   const producto = params.get('producto');
@@ -240,10 +257,12 @@ function mostrarRetomar(){
 const FECHA_PRECIOS_2027 = new Date('2027-04-01T00:00:00-03:00');
 const PRECIOS_VIDA_2027 = { calculadora:59.90, hc:59.90, emergencia:59.90, gyn:59.90, combo:89.90, combo_calc_emergencia:89.90,
   combo_hc_emergencia:89.90, combo_calc_gyn:89.90, combo_hc_gyn:89.90, combo_emerg_gyn:89.90, combo_total:119.90,
-  combo_calc_hc_gyn:119.90, combo_calc_emerg_gyn:119.90, combo_hc_emerg_gyn:119.90, mega_combo:149.90 };
+  combo_calc_hc_gyn:119.90, combo_calc_emerg_gyn:119.90, combo_hc_emerg_gyn:119.90, mega_combo:149.90,
+  neonatal:59.90, combo_calc_neo:89.90, combo_hc_neo:89.90, combo_emerg_neo:89.90, combo_gyn_neo:89.90, combo_calc_hc_neo:119.90, combo_calc_emerg_neo:119.90, combo_calc_gyn_neo:119.90, combo_hc_emerg_neo:119.90, combo_hc_gyn_neo:119.90, combo_emerg_gyn_neo:119.90, mega_calc_hc_emerg_neo:149.90, mega_calc_hc_gyn_neo:149.90, mega_calc_emerg_gyn_neo:149.90, mega_hc_emerg_gyn_neo:149.90, hiper_combo:179.90 };
 const PRECIOS_ANUAL = { calculadora:11.90, hc:11.90, emergencia:11.90, gyn:11.90, combo:17.90, combo_calc_emergencia:17.90,
   combo_hc_emergencia:17.90, combo_calc_gyn:17.90, combo_hc_gyn:17.90, combo_emerg_gyn:17.90, combo_total:24.90,
-  combo_calc_hc_gyn:24.90, combo_calc_emerg_gyn:24.90, combo_hc_emerg_gyn:24.90, mega_combo:29.90 };
+  combo_calc_hc_gyn:24.90, combo_calc_emerg_gyn:24.90, combo_hc_emerg_gyn:24.90, mega_combo:29.90,
+  neonatal:11.90, combo_calc_neo:17.90, combo_hc_neo:17.90, combo_emerg_neo:17.90, combo_gyn_neo:17.90, combo_calc_hc_neo:24.90, combo_calc_emerg_neo:24.90, combo_calc_gyn_neo:24.90, combo_hc_emerg_neo:24.90, combo_hc_gyn_neo:24.90, combo_emerg_gyn_neo:24.90, mega_calc_hc_emerg_neo:29.90, mega_calc_hc_gyn_neo:29.90, mega_calc_emerg_gyn_neo:29.90, mega_hc_emerg_gyn_neo:29.90, hiper_combo:34.90 };
 const params2027 = new URLSearchParams(window.location.search);
 const CLAVE_RENOVAR = (params2027.get('clave_renovar') || '').trim().toUpperCase();
 const ES_2027 = Date.now() >= FECHA_PRECIOS_2027.getTime();
@@ -281,7 +300,7 @@ function actualizarPlan(){
 
 // NUEVO (2026-12-02) — Transferencia solo para Paraguay (Itaú, guaraníes). Fuera de
 // Paraguay no se crea pedido: se ofrece pago con tarjeta por Gumroad. Las apps
-// (Calculadora, HC, Emergencias, GYN y sus combos) se venden en un único producto de
+// (Calculadora, HC, Emergencias, GYN, Neonatal y sus combos) se venden en un único producto de
 // Gumroad con "versiones"; CaVeSal IA (planes y recarga) tiene su propio producto.
 const GUMROAD_APPS = 'https://cavesal.gumroad.com/l/cavesal';
 const GUMROAD_IA = 'https://cavesal.gumroad.com/l/tcnehw';
