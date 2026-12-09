@@ -46,6 +46,11 @@
     if (!core || !/[A-Za-zÁÉÍÓÚáéíóúñÑ]/.test(core)) return null;
     var r = exacta(D, core);
     if (r === null) {
+      // Texto con viñeta o flecha inicial (→, ▸, •, ·, ✓, —): traducir la frase completa conservando el prefijo.
+      var pf = core.match(/^([\u2192\u25B8\u2022\u00B7\u2713\u2014\u2013-]+\s*)([\s\S]+)$/);
+      if (pf) { var rp = exacta(D, pf[2]); if (rp !== null) r = pf[1] + rp; }
+    }
+    if (r === null) {
       // Respaldo: traducir por partes (frases separadas por puntos, «·», dos puntos, etc.).
       var partes = core.split(SEP), alguna = false;
       if (partes.length > 1) {

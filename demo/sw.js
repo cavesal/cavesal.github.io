@@ -1,5 +1,5 @@
 /* CaVeSal® Calculadora prenatal — demo. Red primero para páginas y scripts; copia guardada solo sin internet. */
-const CACHE = "cavesal-demo-v32";
+const CACHE = "cavesal-demo-v33";
 
 self.addEventListener("install", e => {
   e.waitUntil(
