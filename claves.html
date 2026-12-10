@@ -450,7 +450,7 @@ async function generarClaveSuelta(){
       producto, email, nota,
     });
     if(data.ok){
-      mostrarResultadoClaveSuelta(data.claves, email);
+      mostrarResultadoClaveSuelta(data.claves, email, producto);
       document.getElementById('gs_email').value = '';
       document.getElementById('gs_nota').value = '';
     } else {
@@ -463,11 +463,48 @@ async function generarClaveSuelta(){
   btn.textContent = '🔑 Generar clave';
 }
 
-function mostrarResultadoClaveSuelta(claves, email){
+// NUEVO (2026-12-10): el mensaje de WhatsApp/email incluye, debajo de cada
+// clave, el enlace a la versión Full de la app correspondiente, para que quien
+// la recibe (venta directa, regalo, promoción) no tenga que buscarla.
+const APPS_FULL = {
+  calc: { nombre: 'Calculadora Prenatal', url: 'https://cavesal.app/full/' },
+  hc:   { nombre: 'Historia Clínica', url: 'https://historia.cavesal.app' },
+  emerg:{ nombre: 'Emergencias Obstétricas', url: 'https://cavesal.app/cavesal-emergencias/full/' },
+  gyn:  { nombre: 'CaVeSal® GYN', url: 'https://cavesal.app/cavesal-gyn/' },
+  neo:  { nombre: 'CaVeSal® Neonatal', url: 'https://neonatal.cavesal.app' },
+};
+function appsDeProducto(prod){
+  prod = String(prod || '').toLowerCase();
+  const fijos = { calculadora:['calc'], hc:['hc'], emergencia:['emerg'], gyn:['gyn'], neonatal:['neo'],
+    combo:['calc','hc'], combo_total:['calc','hc','emerg'], mega_combo:['calc','hc','emerg','gyn'], hiper_combo:['calc','hc','emerg','gyn','neo'] };
+  if(fijos[prod]) return fijos[prod];
+  const out = [];
+  if(/calc/.test(prod)) out.push('calc');
+  if(/(^|_)hc(_|$)/.test(prod)) out.push('hc');
+  if(/emerg/.test(prod)) out.push('emerg');
+  if(/gyn/.test(prod)) out.push('gyn');
+  if(/neo/.test(prod)) out.push('neo');
+  return out;
+}
+function textoClavesConEnlaces(claves, producto){
+  const lineaApp = k => APPS_FULL[k].nombre + ':\n' + APPS_FULL[k].url;
+  // Si el servidor indica el producto de cada clave, va clave + enlace, una debajo de otra.
+  const conProducto = claves.map(c => appsDeProducto(c.producto || c.app || c.tipo));
+  if(claves.length > 1 && conProducto.every(a => a.length)){
+    return claves.map((c, i) => '🔑 ' + c.clave + '\n' + conProducto[i].map(k => '👉 ' + lineaApp(k)).join('\n')).join('\n\n');
+  }
+  const apps = appsDeProducto(producto);
+  const bloqueClaves = claves.map(c => '🔑 ' + c.clave).join('\n');
+  if(!apps.length) return bloqueClaves;
+  return bloqueClaves + '\n\n' + apps.map(k => '👉 ' + lineaApp(k)).join('\n\n');
+}
+
+function mostrarResultadoClaveSuelta(claves, email, producto){
   const texto = claves.map(c => c.clave).join('\n');
-  const mensajeWa = encodeURIComponent('Hola, acá va tu clave de acceso a CaVeSal®:\n\n' + texto + '\n\nCualquier duda, escribime.');
+  const textoMsj = textoClavesConEnlaces(claves, producto);
+  const mensajeWa = encodeURIComponent('Hola, acá va tu clave de acceso a CaVeSal®:\n\n' + textoMsj + '\n\nCualquier duda, escribime.');
   const asuntoMail = encodeURIComponent('Tu clave de acceso a CaVeSal®');
-  const cuerpoMail = encodeURIComponent('Hola,\n\nAcá va tu clave de acceso a CaVeSal®:\n\n' + texto + '\n\nCualquier duda, escribime.\n\nDr. Carlos Vera Salerno');
+  const cuerpoMail = encodeURIComponent('Hola,\n\nAcá va tu clave de acceso a CaVeSal®:\n\n' + textoMsj + '\n\nCualquier duda, escribime.\n\nDr. Carlos Vera Salerno');
   const mailto = 'mailto:' + encodeURIComponent(email || '') + '?subject=' + asuntoMail + '&body=' + cuerpoMail;
 
   document.getElementById('gs_resultado').innerHTML =
