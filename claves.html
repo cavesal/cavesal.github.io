@@ -149,6 +149,11 @@
         <option value="mega_calc_emerg_gyn_neo">Mega Combo (Calculadora + Emergencias + GYN + Neonatal)</option>
         <option value="mega_hc_emerg_gyn_neo">Mega Combo (HC + Emergencias + GYN + Neonatal)</option>
         <option value="hiper_combo">Hiper Combo (las 5 apps)</option>
+        <optgroup label="Mamá y Mujer (producto aparte)">
+          <option value="mama">CaVeSal® Mamá</option>
+          <option value="mujer">CaVeSal® Mujer</option>
+          <option value="combo_mama_mujer">Combo (Mamá + Mujer)</option>
+        </optgroup>
       </select>
       <label for="gs_email">Email del destinatario (opcional)</label>
       <input type="email" id="gs_email" placeholder="paciente@email.com">
@@ -472,13 +477,20 @@ const APPS_FULL = {
   emerg:{ nombre: 'Emergencias Obstétricas', url: 'https://cavesal.app/cavesal-emergencias/full/' },
   gyn:  { nombre: 'CaVeSal® GYN', url: 'https://cavesal.app/cavesal-gyn/' },
   neo:  { nombre: 'CaVeSal® Neonatal', url: 'https://neonatal.cavesal.app' },
+  // Mamá y Mujer: producto aparte de los combos profesionales (2026-12-10)
+  mama: { nombre: 'CaVeSal® Mamá', url: 'https://mama.cavesal.app' },
+  mujer:{ nombre: 'CaVeSal® Mujer', url: 'https://mujer.cavesal.app' },
 };
 function appsDeProducto(prod){
   prod = String(prod || '').toLowerCase();
   const fijos = { calculadora:['calc'], hc:['hc'], emergencia:['emerg'], gyn:['gyn'], neonatal:['neo'],
-    combo:['calc','hc'], combo_total:['calc','hc','emerg'], mega_combo:['calc','hc','emerg','gyn'], hiper_combo:['calc','hc','emerg','gyn','neo'] };
+    combo:['calc','hc'], combo_total:['calc','hc','emerg'], mega_combo:['calc','hc','emerg','gyn'], hiper_combo:['calc','hc','emerg','gyn','neo'],
+    mama:['mama'], mujer:['mujer'], combo_mama_mujer:['mama','mujer'] };
   if(fijos[prod]) return fijos[prod];
   const out = [];
+  if(/mama/.test(prod)) out.push('mama');
+  if(/mujer/.test(prod)) out.push('mujer');
+  if(out.length) return out;
   if(/calc/.test(prod)) out.push('calc');
   if(/(^|_)hc(_|$)/.test(prod)) out.push('hc');
   if(/emerg/.test(prod)) out.push('emerg');
@@ -486,15 +498,21 @@ function appsDeProducto(prod){
   if(/neo/.test(prod)) out.push('neo');
   return out;
 }
+// Si el servidor indica el dispositivo de la clave (HC y Neonatal: PC / Celular), se muestra al lado.
+function escaparHtml(t){ return String(t).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+function etiquetaClave(c){
+  const d = c.dispositivo || c.device || '';
+  return '🔑 ' + c.clave + (d ? ' (' + d + ')' : '');
+}
 function textoClavesConEnlaces(claves, producto){
   const lineaApp = k => APPS_FULL[k].nombre + ':\n' + APPS_FULL[k].url;
   // Si el servidor indica el producto de cada clave, va clave + enlace, una debajo de otra.
   const conProducto = claves.map(c => appsDeProducto(c.producto || c.app || c.tipo));
   if(claves.length > 1 && conProducto.every(a => a.length)){
-    return claves.map((c, i) => '🔑 ' + c.clave + '\n' + conProducto[i].map(k => '👉 ' + lineaApp(k)).join('\n')).join('\n\n');
+    return claves.map((c, i) => etiquetaClave(c) + '\n' + conProducto[i].map(k => '👉 ' + lineaApp(k)).join('\n')).join('\n\n');
   }
   const apps = appsDeProducto(producto);
-  const bloqueClaves = claves.map(c => '🔑 ' + c.clave).join('\n');
+  const bloqueClaves = claves.map(etiquetaClave).join('\n');
   if(!apps.length) return bloqueClaves;
   return bloqueClaves + '\n\n' + apps.map(k => '👉 ' + lineaApp(k)).join('\n\n');
 }
@@ -509,6 +527,7 @@ function mostrarResultadoClaveSuelta(claves, email, producto){
 
   document.getElementById('gs_resultado').innerHTML =
     '<div class="claves-box" id="gs_claves_texto">🔑 ' + texto.split('\n').join('<br>') + '</div>'
+    + (claves.some(c => c.dispositivo || c.device) ? '<div class="pedido-fecha">' + claves.map(c => escaparHtml(etiquetaClave(c))).join('<br>') + '</div>' : '')
     + '<div class="pedido-actions">'
     + '<button class="btn btn-outline" onclick="copiarClaveSuelta()">📋 Copiar</button>'
     + '<a class="btn btn-green" href="https://wa.me/?text=' + mensajeWa + '" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center">💬 Abrir WhatsApp</a>'
