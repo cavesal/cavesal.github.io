@@ -117,7 +117,7 @@
         <h2>🔑 Generar clave suelta</h2>
       </div>
       <label for="gs_producto">Producto</label>
-      <select id="gs_producto">
+      <select id="gs_producto" onchange="actualizarVisibilidadPlan()">
         <option value="calculadora">Calculadora Prenatal</option>
         <option value="hc">Historia Clínica</option>
         <option value="combo">Combo (Calculadora + HC)</option>
@@ -155,6 +155,14 @@
           <option value="combo_mama_mujer">Combo (Mamá + Mujer)</option>
         </optgroup>
       </select>
+      <div id="gs_plan_wrap" style="display:none">
+        <label for="gs_plan">Plan</label>
+        <select id="gs_plan">
+          <option value="premium" selected>Premium</option>
+          <option value="premium_plus">Premium Plus</option>
+        </select>
+        <div class="pedido-fecha" style="margin-top:6px">Premium Plus incluye la IA «Conversemos». Solo para Mamá, Mujer y el combo Mamá + Mujer; los demás productos se emiten como Premium.</div>
+      </div>
       <label for="gs_email">Email del destinatario (opcional)</label>
       <input type="email" id="gs_email" placeholder="paciente@email.com">
       <label for="gs_nota">Nota (opcional — ej. "promo 50%", "regalo")</label>
@@ -192,6 +200,7 @@ let autor = { email: null, pin: null };
 function mostrarPanel(){
   document.getElementById('login_screen').style.display = 'none';
   document.getElementById('panel_screen').style.display = 'block';
+  actualizarVisibilidadPlan();
 }
 
 // FIX (2026-10-17): Google a veces tarda o falla en entregarle al navegador
@@ -444,25 +453,31 @@ async function generarClaveSuelta(){
   const producto = document.getElementById('gs_producto').value;
   const email = document.getElementById('gs_email').value.trim();
   const nota = document.getElementById('gs_nota').value.trim();
+  const conPlan = esProductoConPlan(producto);
+  const plan = conPlan ? document.getElementById('gs_plan').value : '';
   const btn = document.getElementById('btn_gs_generar');
   const resultBox = document.getElementById('gs_resultado');
   resultBox.innerHTML = '';
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span>Generando...';
   try{
-    const data = await llamarAPI({
-      accion: 'generar_clave_suelta', autor_email: autor.email, autor_pin: autor.pin,
-      producto, email, nota,
-    });
+    // maxIntentos 1: generar no se repite solo. Si el primer pedido sí llegó al
+    // servidor y la respuesta se perdió, un reintento emitiría una segunda clave.
+    const params = { accion: 'generar_clave_suelta', autor_email: autor.email, autor_pin: autor.pin, producto, email, nota };
+    if(conPlan) params.plan = plan;
+    const data = await llamarAPI(params, 1);
     if(data.ok){
       mostrarResultadoClaveSuelta(data.claves, email, producto);
+      avisarPlanNoAplicado(data.claves, plan, resultBox);
       document.getElementById('gs_email').value = '';
       document.getElementById('gs_nota').value = '';
+      document.getElementById('gs_plan').value = 'premium';
     } else {
-      resultBox.innerHTML = '<div class="error-box">' + (data.error || 'No se pudo generar la clave.') + '</div>';
+      resultBox.innerHTML = '<div class="error-box">' + escaparHtml(data.error || 'No se pudo generar la clave.') + '</div>';
     }
   }catch(e){
-    resultBox.innerHTML = '<div class="error-box">No se pudo conectar con el servidor. Probá de nuevo.</div>';
+    resultBox.innerHTML = '<div class="error-box">No se pudo conectar con el servidor. '
+      + escaparHtml(String((e && e.message) || e || '')) + '</div>';
   }
   btn.disabled = false;
   btn.textContent = '🔑 Generar clave';
@@ -498,11 +513,44 @@ function appsDeProducto(prod){
   if(/neo/.test(prod)) out.push('neo');
   return out;
 }
+// NUEVO (2026-12-11): el plan solo se ofrece en los productos de paciente que
+// lo admiten. El servidor es el que decide: si devuelve otro plan, se avisa.
+const CON_PLAN = ['mama', 'mujer', 'combo_mama_mujer'];
+function esProductoConPlan(prod){ return CON_PLAN.indexOf(String(prod || '').toLowerCase()) !== -1; }
+function actualizarVisibilidadPlan(){
+  const wrap = document.getElementById('gs_plan_wrap');
+  if(!wrap) return;
+  const conPlan = esProductoConPlan(document.getElementById('gs_producto').value);
+  wrap.style.display = conPlan ? 'block' : 'none';
+  if(!conPlan) document.getElementById('gs_plan').value = 'premium';
+}
+function nombrePlan(p){
+  return p === 'premium_plus' ? 'Premium Plus' : p === 'premium' ? 'Premium' : String(p);
+}
+// El plan lo confirma el servidor: si no devolvió el pedido, lo avisamos en vez
+// de suponer que la clave salió con el plan elegido.
+function avisarPlanNoAplicado(claves, plan, resultBox){
+  if(!plan || plan === 'premium') return;
+  const dev = (claves || []).map(c => c && c.plan).filter(Boolean);
+  if(dev.length && dev.every(p => p === plan)) return;
+  resultBox.insertAdjacentHTML('beforeend',
+    '<div class="error-box">⚠️ Pediste ' + escaparHtml(nombrePlan(plan))
+    + ', pero el servidor devolvió ' + escaparHtml(dev.length ? dev.map(nombrePlan).join(' / ') : 'sin plan')
+    + '. El script todavía no aplica el plan: revisá la implementación publicada.</div>');
+}
 // Si el servidor indica el dispositivo de la clave (HC y Neonatal: PC / Celular), se muestra al lado.
 function escaparHtml(t){ return String(t).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
 function etiquetaClave(c){
   const d = c.dispositivo || c.device || '';
   return '🔑 ' + c.clave + (d ? ' (' + d + ')' : '');
+}
+// Para el panel: clave + plan + dispositivo. En el mensaje a la paciente la
+// clave sigue sola en su línea, para copiarla y pegarla fácil.
+function lineaClaveConPlan(c){
+  const d = c.dispositivo || c.device || '';
+  const p = c.plan ? nombrePlan(c.plan) : '';
+  const detalle = [p, d].filter(Boolean).join(' · ');
+  return '🔑 ' + c.clave + (detalle ? ' (' + detalle + ')' : '');
 }
 function textoClavesConEnlaces(claves, producto){
   const lineaApp = k => APPS_FULL[k].nombre + ':\n' + APPS_FULL[k].url;
@@ -525,9 +573,10 @@ function mostrarResultadoClaveSuelta(claves, email, producto){
   const cuerpoMail = encodeURIComponent('Hola,\n\nAcá va tu clave de acceso a CaVeSal®:\n\n' + textoMsj + '\n\nCualquier duda, escribime.\n\nDr. Carlos Vera Salerno');
   const mailto = 'mailto:' + encodeURIComponent(email || '') + '?subject=' + asuntoMail + '&body=' + cuerpoMail;
 
+  const conDetalle = claves.some(c => (c.dispositivo || c.device) || c.plan);
   document.getElementById('gs_resultado').innerHTML =
-    '<div class="claves-box" id="gs_claves_texto">🔑 ' + texto.split('\n').join('<br>') + '</div>'
-    + (claves.some(c => c.dispositivo || c.device) ? '<div class="pedido-fecha">' + claves.map(c => escaparHtml(etiquetaClave(c))).join('<br>') + '</div>' : '')
+    '<div class="claves-box" id="gs_claves_texto">🔑 ' + texto.split('\n').map(escaparHtml).join('<br>') + '</div>'
+    + (conDetalle ? '<div class="pedido-fecha">' + claves.map(c => escaparHtml(lineaClaveConPlan(c))).join('<br>') + '</div>' : '')
     + '<div class="pedido-actions">'
     + '<button class="btn btn-outline" onclick="copiarClaveSuelta()">📋 Copiar</button>'
     + '<a class="btn btn-green" href="https://wa.me/?text=' + mensajeWa + '" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center">💬 Abrir WhatsApp</a>'
