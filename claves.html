@@ -157,11 +157,12 @@
       </select>
       <div id="gs_plan_wrap" style="display:none">
         <label for="gs_plan">Plan</label>
-        <select id="gs_plan">
+        <select id="gs_plan" onchange="actualizarVisibilidadPlan()">
           <option value="premium" selected>Premium</option>
           <option value="premium_plus">Premium Plus</option>
         </select>
-        <div class="pedido-fecha" style="margin-top:6px">Premium Plus incluye la IA «Conversemos». Solo para Mamá, Mujer y el combo Mamá + Mujer; los demás productos se emiten como Premium.</div>
+        <div id="gs_plan_nota" class="pedido-fecha" style="margin-top:6px;display:none">Incluye IA (Conversemos)</div>
+        <div id="gs_combo_plus_nota" class="pedido-fecha" style="margin-top:6px;display:none">Las dos claves salen Premium Plus.</div>
       </div>
       <label for="gs_email">Email del destinatario (opcional)</label>
       <input type="email" id="gs_email" placeholder="paciente@email.com">
@@ -472,6 +473,7 @@ async function generarClaveSuelta(){
       document.getElementById('gs_email').value = '';
       document.getElementById('gs_nota').value = '';
       document.getElementById('gs_plan').value = 'premium';
+      actualizarVisibilidadPlan();
     } else {
       resultBox.innerHTML = '<div class="error-box">' + escaparHtml(data.error || 'No se pudo generar la clave.') + '</div>';
     }
@@ -523,6 +525,9 @@ function actualizarVisibilidadPlan(){
   const conPlan = esProductoConPlan(document.getElementById('gs_producto').value);
   wrap.style.display = conPlan ? 'block' : 'none';
   if(!conPlan) document.getElementById('gs_plan').value = 'premium';
+  const plus = conPlan && document.getElementById('gs_plan').value === 'premium_plus';
+  document.getElementById('gs_plan_nota').style.display = plus ? 'block' : 'none';
+  document.getElementById('gs_combo_plus_nota').style.display = plus && document.getElementById('gs_producto').value === 'combo_mama_mujer' ? 'block' : 'none';
 }
 function nombrePlan(p){
   return p === 'premium_plus' ? 'Premium Plus' : p === 'premium' ? 'Premium' : String(p);
